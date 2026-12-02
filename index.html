@@ -142,10 +142,18 @@ html[lang=ar] .svc h3{letter-spacing:0}
 .svc p{color:var(--mute)}
 
 /* about */
-.ab-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.ab-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px}
 .ab-photos img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--line)}
 .ab-photos figcaption{margin-top:10px;color:var(--mute);font-size:12px}
 @media(max-width:760px){.ab-photos{grid-template-columns:1fr 1fr}}
+.about-rows{display:flex;flex-direction:column;gap:72px;padding-top:56px}
+.ab-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.ab-row.flip .ab-img{order:2}
+.ab-img img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--line)}
+.ab-txt p{color:var(--mute);font-size:clamp(17px,1.4vw,21px);line-height:1.6}
+.ab-txt.big p{color:var(--fg);font-size:clamp(22px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em}
+html[lang=ar] .ab-txt.big p{letter-spacing:0;line-height:1.6}
+@media(max-width:860px){.ab-row{grid-template-columns:1fr;gap:24px}.ab-row.flip .ab-img{order:0}.about-rows{gap:48px}}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding-top:48px}
 .about .big{font-size:clamp(22px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em}
 html[lang=ar] .about .big{letter-spacing:0;line-height:1.6}
@@ -283,7 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
       </h1>
       <figure class="fig">
         <img src="hero-portrait-v3.jpg" alt="Abdelrahman Sameh" width="300" height="375">
-        <figcaption class="mono"><span>Fig.01</span><span>Abdelrahman Sameh</span></figcaption>
+        <figcaption class="mono"><span data-en="Creative Director" data-ar="مدير إبداعي">Creative Director</span><span>Abdulrahman Sameh</span></figcaption>
       </figure>
     </div>
   </div>
@@ -331,18 +339,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
 <section class="sec wrap" id="about">
   <div class="sec-head"><div><span class="tag mono">03 / <span data-en="About" data-ar="عني">About</span></span>
     <h2 class="h2" data-en="Campaigns that move brands forward." data-ar="حملات بتحرّك البراند لقدّام.">Campaigns that move brands forward.</h2></div></div>
-  <div class="about">
-    <div>
-      <p class="big" data-en="I help brands and companies build strong advertising campaigns, from the first idea to the last frame. I started in marketing, then programming, then design, so I think about the business goal before the visuals."
+  <div class="about-rows">
+    <div class="ab-row">
+      <figure class="ab-img"><img src="work-about-closeup.jpg" alt="Abdulrahman Sameh portrait" loading="lazy"></figure>
+      <div class="ab-txt big">
+      <p data-en="I help brands and companies build strong advertising campaigns, from the first idea to the last frame. I started in marketing, then programming, then design, so I think about the business goal before the visuals."
          data-ar="بساعد البراندات والشركات يبنوا حملات إعلانية قوية، من أول فكرة لآخر لقطة. بدأت بالتسويق، بعدين البرمجة، وبعدين التصميم، فبفكّر في هدف البيزنس قبل الشكل.">I help brands and companies build strong advertising campaigns, from the first idea to the last frame. I started in marketing, then programming, then design, so I think about the business goal before the visuals.</p>
-      <p class="note" data-en="As a creative director I lead the team, not just the design. I turn management's goals into a clear brief, coordinate designers, video editors and the marketing team, keep quality and deadlines on track, and make sure what we ship hits the target."
-         data-ar="كمدير إبداعي أنا بقود التيم، مش بس التصميم. بحوّل أهداف الإدارة لبريف واضح، وبنسّق بين المصممين والمونتيرين وفريق التسويق، وبتابع الجودة والمواعيد، وبتأكد إن اللي بيطلع بيحقق الهدف.">As a creative director I lead the team, not just the design. I turn management's goals into a clear brief, coordinate designers, video editors and the marketing team, keep quality and deadlines on track, and make sure what we ship hits the target.</p>
+      </div>
     </div>
-    <div class="sm">
+    <div class="ab-row flip">
+      <figure class="ab-img"><img src="work-about-shoulder.jpg" alt="Abdulrahman Sameh portrait" loading="lazy"></figure>
+      <div class="ab-txt">
+      <p data-en="As a creative director I lead the team, not just the design. I turn management's goals into a clear brief, coordinate designers, video editors and the marketing team, keep quality and deadlines on track, and make sure what we ship hits the target."
+         data-ar="كمدير إبداعي أنا بقود التيم، مش بس التصميم. بحوّل أهداف الإدارة لبريف واضح، وبنسّق بين المصممين والمونتيرين وفريق التسويق، وبتابع الجودة والمواعيد، وبتأكد إن اللي بيطلع بيحقق الهدف.">As a creative director I lead the team, not just the design. I turn management's goals into a clear brief, coordinate designers, video editors and the marketing team, keep quality and deadlines on track, and make sure what we ship hits the target.</p>
+      </div>
+    </div>
+    <div class="ab-row">
+      <figure class="ab-img"><img src="work-about-standing.jpg" alt="Abdulrahman Sameh portrait" loading="lazy"></figure>
+      <div class="ab-txt">
       <p data-en="For over four years I've built brands and campaigns for printing houses, retailers, contractors and some of the biggest names in real estate, from Binghatti, Aldar, Nakheel and Samana in Dubai and Abu Dhabi to developers across Egypt, alongside agency work at Digital Lab, a team I helped build from day one. I don't stop at the logo: I build the whole system, from identity and content to paid campaigns, video production and AI-powered websites."
          data-ar="لأكتر من 4 سنين ببني براندات وحملات لمطابع ومحلات ومقاولين ولأكبر أسماء العقارات، من بن غاطي والدار ونخيل وسمانا في دبي وأبوظبي لمطورين في مصر، جنب شغل الوكالة في Digital Lab، التيم اللي ساعدت أبنيه من أول يوم. مش بقف عند اللوجو: ببني النظام كله، من الهوية والمحتوى للحملات المدفوعة وإنتاج الفيديو والمواقع بالذكاء الاصطناعي.">For over four years I've built brands and campaigns for printing houses, retailers, contractors and some of the biggest names in real estate, from Binghatti, Aldar, Nakheel and Samana in Dubai and Abu Dhabi to developers across Egypt, alongside agency work at Digital Lab, a team I helped build from day one. I don't stop at the logo: I build the whole system, from identity and content to paid campaigns, video production and AI-powered websites.</p>
+      </div>
+    </div>
+    <div class="ab-row flip">
+      <figure class="ab-img"><img src="work-about-stool.jpg" alt="Abdulrahman Sameh portrait" loading="lazy"></figure>
+      <div class="ab-txt">
       <p data-en="I shoot, edit and write the scripts myself, so every video is built to be watched to the end and to sell. At Nubaro, every idea, script, shoot, direction and edit behind the cinematic videos was mine, from the first line on paper to the final cut. While others follow trends, I'm already using the newest AI tools to give clients an edge. Outside client work, I run a YouTube channel that explains topics like body language through whiteboard animation."
          data-ar="بصوّر وبمنتج وبكتب السكريبت بنفسي، فكل فيديو معمول عشان يتشاف للآخر ويبيع. في نوبارو، كل فكرة وسكريبت وتصوير وإخراج ومونتاج في الفيديوهات السينمائية كان شغلي، من أول سطر على الورق لحد النسخة النهائية. وفي الوقت اللي غيري بيتبع التريند، أنا بستخدم أحدث أدوات الذكاء الاصطناعي عشان أدي عملائي ميزة. وبعيد عن شغل العملاء، بقدّم قناة يوتيوب بتشرح مواضيع زي لغة الجسد بالرسوم المتحركة على السبورة البيضاء.">I shoot, edit and write the scripts myself, so every video is built to be watched to the end and to sell. At Nubaro, every idea, script, shoot, direction and edit behind the cinematic videos was mine, from the first line on paper to the final cut. While others follow trends, I'm already using the newest AI tools to give clients an edge. Outside client work, I run a YouTube channel that explains topics like body language through whiteboard animation.</p>
+      </div>
     </div>
   </div>
   <div class="ab-photos">
