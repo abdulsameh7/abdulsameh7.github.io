@@ -1,1158 +1,402 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdelrahman Sameh</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --bg: #fafafa;
-            --bg-secondary: #ffffff;
-            --fg: #0a0a0a;
-            --fg-muted: #525252;
-            --border: #e5e5e5;
-            --accent: #0a0a0a;
-            --card: #ffffff;
-            --hover: #f5f5f5;
-        }
-
-        .dark {
-            --bg: #0a0a0a;
-            --bg-secondary: #141414;
-            --fg: #fafafa;
-            --fg-muted: #a3a3a3;
-            --border: #262626;
-            --accent: #ffffff;
-            --card: #141414;
-            --hover: #1f1f1f;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--bg);
-            color: var(--fg);
-            transition: background-color 0.5s ease, color 0.5s ease;
-            overflow-x: hidden;
-        }
-
-        .font-display {
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--fg-muted);
-        }
-
-        /* Hero title */
-        .hero-title {
-            overflow: hidden;
-        }
-
-        .hero-title span {
-            display: inline-block;
-        }
-
-        /* Elegant Background Animation */
-        .bg-blobs {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .blob-1 {
-            width: 400px;
-            height: 400px;
-            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
-            top: -100px;
-            left: -100px;
-            animation-delay: 0s;
-        }
-
-        .blob-2 {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, #d4d4d4 0%, #e8e8e8 100%);
-            bottom: -50px;
-            right: -50px;
-            animation-delay: -7s;
-        }
-
-        .blob-3 {
-            width: 250px;
-            height: 250px;
-            background: linear-gradient(135deg, #c4c4c4 0%, #e0e0e0 100%);
-            top: 50%;
-            left: 60%;
-            animation-delay: -14s;
-        }
-
-        .dark .blob-1 {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-            opacity: 0.3;
-        }
-
-        .dark .blob-2 {
-            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-            opacity: 0.25;
-        }
-
-        .dark .blob-3 {
-            background: linear-gradient(135deg, #1f1f1f 0%, #141414 100%);
-            opacity: 0.2;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            25% {
-                transform: translate(30px, -30px) scale(1.05);
-            }
-            50% {
-                transform: translate(-20px, 20px) scale(0.95);
-            }
-            75% {
-                transform: translate(20px, 10px) scale(1.02);
-            }
-        }
-
-        /* Navigation */
-        .nav-link {
-            position: relative;
-            padding: 0.5rem 0;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--fg);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* Buttons */
-        .btn-primary {
-            background: var(--fg);
-            color: var(--bg);
-            padding: 1rem 2rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            transition: color 0.3s ease, background 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--fg);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .btn-primary:hover::before {
-            left: 0;
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--bg);
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--border);
-            padding: 1rem 2rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--fg);
-            background: var(--fg);
-            color: var(--bg);
-        }
-
-        /* Service cards */
-        .service-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 2rem;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--fg);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .service-card:hover {
-            background: var(--hover);
-            transform: translateY(-4px);
-        }
-
-        .service-number {
-            font-size: 4rem;
-            font-weight: 300;
-            opacity: 0.1;
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            line-height: 1;
-        }
-
-        /* Portfolio grid */
-        .portfolio-item {
-            position: relative;
-            overflow: hidden;
-            aspect-ratio: 4 / 3;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-        }
-
-        .portfolio-item::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--fg);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: 1;
-        }
-
-        .portfolio-item:hover::before {
-            opacity: 0.9;
-        }
-
-        .portfolio-info {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--bg);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 2;
-        }
-
-        .portfolio-item:hover .portfolio-info {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Timeline */
-        .timeline-item {
-            position: relative;
-            padding-left: 3rem;
-            padding-bottom: 3rem;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.5rem;
-            width: 8px;
-            height: 8px;
-            background: var(--fg);
-            border-radius: 50%;
-        }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: 3px;
-            top: 1.25rem;
-            width: 1px;
-            height: calc(100% - 0.5rem);
-            background: var(--border);
-        }
-
-        .timeline-item:last-child::after {
-            display: none;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        /* Skills */
-        .skill-bar {
-            height: 2px;
-            background: var(--border);
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: var(--fg);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .skill-bar.active .skill-progress {
-            transform: scaleX(1);
-        }
-
-        /* Partner logos */
-        .partner-logo {
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 2/1;
-        }
-
-        .partner-logo:hover {
-            background: var(--hover);
-            border-color: var(--fg);
-        }
-
-        /* Social links */
-        .social-link {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .social-link:hover {
-            padding-left: 1rem;
-            border-color: var(--fg);
-        }
-
-        /* Form */
-        .form-input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 0;
-            font-family: inherit;
-            font-size: 1rem;
-            color: var(--fg);
-            transition: border-color 0.3s ease;
-            outline: none;
-        }
-
-        .form-input:focus {
-            border-color: var(--fg);
-        }
-
-        .form-input::placeholder {
-            color: var(--fg-muted);
-        }
-
-        /* Category filter */
-        .category-btn {
-            padding: 0.5rem 1rem;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-            color: var(--fg-muted);
-        }
-
-        .category-btn.active,
-        .category-btn:hover {
-            border-color: var(--fg);
-            color: var(--fg);
-        }
-
-        /* Theme toggle */
-        .theme-toggle {
-            width: 48px;
-            height: 24px;
-            border-radius: 12px;
-            background: var(--border);
-            position: relative;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .theme-toggle::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--fg);
-            transition: transform 0.3s ease;
-        }
-
-        .dark .theme-toggle::after {
-            transform: translateX(24px);
-        }
-
-        /* Lang toggle */
-        .lang-toggle {
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .lang-toggle:hover {
-            border-color: var(--fg);
-        }
-
-        /* Mobile menu */
-        .mobile-menu {
-            position: fixed;
-            inset: 0;
-            background: var(--bg);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            transform: translateX(100%);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .mobile-menu.active {
-            transform: translateX(0);
-        }
-
-        .mobile-menu a {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 300;
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-        /* RTL support */
-        [dir="rtl"] {
-            .timeline-item {
-                padding-left: 0;
-                padding-right: 3rem;
-            }
-
-            .timeline-item::before {
-                left: auto;
-                right: 0;
-            }
-
-            .timeline-item::after {
-                left: auto;
-                right: 3px;
-            }
-
-            .service-number {
-                right: auto;
-                left: 1.5rem;
-            }
-
-            .social-link:hover {
-                padding-left: 0;
-                padding-right: 1rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelrahman Sameh | Creative Director</title>
+<meta name="description" content="Abdelrahman Sameh, Creative Director and Senior Graphic Designer. Brand identities, real-estate campaigns and AI-powered video across Egypt, KSA and the UAE.">
+<meta property="og:title" content="Abdelrahman Sameh | Creative Director">
+<meta property="og:description" content="Brand identities, real-estate campaigns and AI-powered video. Egypt, KSA, UAE.">
+<meta property="og:image" content="hero-portrait.webp">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111;--fg:#ededed;--mute:#8a8a8a;--dim:#555;--line:#222;--line2:#2e2e2e;
+  --acc:#d4ff3a;--acc-ink:#0a0a0a;
+  --sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --pad:clamp(16px,4vw,48px);
+}
+html[lang=ar]{--sans:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;--mono:'IBM Plex Sans Arabic','JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--acc);color:var(--acc-ink)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+html[lang=ar] .mono{letter-spacing:0;font-size:13px}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.acc{color:var(--acc)}
+.mute{color:var(--mute)}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:24px}
+.brand{color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:22px}
+.nav a{color:var(--mute);transition:color .2s}
+.nav a:hover{color:var(--fg)}
+.clocks{display:flex;gap:16px;color:var(--mute);white-space:nowrap}
+.clocks b{color:var(--fg);font-weight:400}
+.lang{border:1px solid var(--line2);padding:4px 10px;border-radius:2px;transition:.2s}
+.lang:hover{border-color:var(--acc);color:var(--acc)}
+.burger{display:none}
+.sheet{position:fixed;inset:52px 0 0 0;background:var(--bg);z-index:49;padding:24px var(--pad);display:none;flex-direction:column;gap:4px}
+.sheet.open{display:flex}
+.sheet a{font-size:34px;font-weight:500;border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:baseline}
+.sheet a span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+/* hero */
+.hero{padding-top:120px;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+.hero-meta{display:flex;justify-content:space-between;gap:16px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:14px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-inline-end:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end;padding:56px 0 40px}
+.h1{font-size:clamp(52px,10.5vw,176px);line-height:.88;letter-spacing:-.045em;font-weight:500}
+html[lang=ar] .h1{letter-spacing:0;line-height:1.1;font-size:clamp(48px,9vw,150px)}
+.h1 .ln{display:block;overflow:hidden}
+html[lang=ar] .h1 .ln{padding:.06em 0 .22em;margin-bottom:-.22em}
+.h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.h1 em{font-style:normal;color:var(--acc)}
+.fig{border:1px solid var(--line2);padding:8px}
+.fig img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.fig:hover img{filter:none}
+.fig figcaption{display:flex;justify-content:space-between;margin-top:8px;color:var(--mute)}
+.hero-low{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:28px}
+.lede{font-size:clamp(17px,1.5vw,21px);color:#cfcfcf;max-width:620px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--line2);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;transition:.2s}
+html[lang=ar] .btn{letter-spacing:0;font-size:14px}
+.btn:hover{border-color:var(--fg)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.pri:hover{background:var(--fg);border-color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 0;border-inline-end:1px solid var(--line);padding-inline:20px}
+.stat:first-child{padding-inline-start:0}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:clamp(30px,3.6vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.stat span{color:var(--mute)}
+
+/* marquee */
+.marq{overflow:hidden;border-bottom:1px solid var(--line);padding:16px 0;white-space:nowrap;direction:ltr}
+.marq-in{display:inline-flex;gap:40px;animation:mq 45s linear infinite;color:var(--mute)}
+.marq-in span:nth-child(even){color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:120px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:0;flex-wrap:wrap}
+.h2{font-size:clamp(38px,6vw,96px);line-height:.95;letter-spacing:-.04em;font-weight:500}
+html[lang=ar] .h2{letter-spacing:0;line-height:1.15}
+.tag{color:var(--acc);display:block;margin-bottom:14px}
+
+/* index */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line2);padding:7px 12px;color:var(--mute);transition:.2s}
+.chip sup{color:var(--dim);margin-inline-start:4px;font-size:10px}
+.chip:hover{color:var(--fg);border-color:var(--mute)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip.on sup{color:#666}
+.views{display:flex;border:1px solid var(--line2);margin-inline-start:8px}
+.views button{padding:7px 12px;color:var(--mute)}
+.views button.on{color:var(--acc)}
+.ix-head,.row{display:grid;grid-template-columns:64px minmax(0,2.2fr) minmax(0,1.4fr) minmax(0,1.2fr) 28px;gap:16px;align-items:center}
+.ix-head{padding:14px 0;color:var(--dim);border-bottom:1px solid var(--line)}
+.row{padding:18px 0;border-bottom:1px solid var(--line);transition:background .15s,color .15s,padding .25s;position:relative}
+.row .t{font-size:clamp(18px,1.7vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+html[lang=ar] .row .t{letter-spacing:0}
+.row .n,.row .k{color:var(--mute)}
+.row .s{color:#bdbdbd}
+.row .go{opacity:0;transition:.2s}
+.row .th{display:none}
+.row:hover{background:var(--acc);color:var(--acc-ink);padding-inline:14px}
+.row:hover .n,.row:hover .k,.row:hover .s{color:var(--acc-ink)}
+.row:hover .go{opacity:1}
+.vid-badge{display:inline-block;border:1px solid currentColor;font-size:10px;padding:1px 5px;margin-inline-start:8px;vertical-align:middle;font-family:var(--mono);letter-spacing:.05em}
+.peek{position:fixed;top:0;left:0;width:300px;aspect-ratio:4/5;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .2s,transform .2s;border:1px solid var(--line2);background:var(--bg2);overflow:hidden}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.grid{display:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.grid.on{display:grid}
+.list.off{display:none}
+.card{background:var(--bg);display:block;padding:12px;transition:background .2s}
+.card .im{aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
+.card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s}
+.card:hover img{filter:none;transform:scale(1.04)}
+.card .cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.card .cap b{font-weight:500}
+.card:hover{background:var(--bg2)}
+.more{display:flex;justify-content:center;padding:28px 0}
+
+/* services */
+.svc{display:grid;grid-template-columns:100px minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc .n{color:var(--acc)}
+.svc h3{font-size:clamp(24px,2.6vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+html[lang=ar] .svc h3{letter-spacing:0}
+.svc p{color:var(--mute)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding-top:48px}
+.about .big{font-size:clamp(22px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em}
+html[lang=ar] .about .big{letter-spacing:0;line-height:1.6}
+.about p+p{margin-top:18px}
+.about .sm{color:var(--mute)}
+.note{border-inline-start:2px solid var(--acc);padding-inline-start:18px;color:#bdbdbd;margin-top:28px}
+
+/* experience */
+.xp{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.xp .p{color:var(--mute)}
+.xp h4{font-size:20px;font-weight:500;line-height:1.3}
+.xp .c{color:#bdbdbd}
+.xp .d{color:var(--mute);font-size:14px;margin-top:6px}
+.xp.now .p{color:var(--acc)}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px}
+.sk{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.sk .bars{display:flex;gap:3px}
+.sk .bars i{width:10px;height:14px;background:var(--line2)}
+.sk .bars i.f{background:var(--acc)}
+
+/* clients */
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-inline-start:1px solid var(--line);margin-top:0}
+.logo{aspect-ratio:3/2;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:22%;transition:background .2s}
+.logo img{max-height:100%;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.55;transition:opacity .2s}
+.logo.solid img{filter:grayscale(1);opacity:.7}
+.logo:hover{background:var(--bg2)}
+.logo:hover img{opacity:1}
+
+/* channels */
+.chan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-inline-start:1px solid var(--line)}
+.chan a{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 18px;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+.chan a:hover{background:var(--acc);color:var(--acc-ink)}
+
+/* contact */
+.contact{padding:140px 0 60px}
+.cta-big{font-size:clamp(56px,12vw,200px);line-height:.86;letter-spacing:-.05em;font-weight:500}
+html[lang=ar] .cta-big{letter-spacing:0;line-height:1.1}
+.cta-big a{transition:color .2s}
+.cta-big a:hover{color:var(--acc)}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px;border-top:1px solid var(--line);padding-top:32px}
+.c-links a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;transition:color .2s}
+.c-links a:hover{color:var(--acc)}
+.c-links a span{color:var(--mute)}
+.form label{display:block;color:var(--dim);margin-top:18px}
+.form input,.form textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--fg);font:inherit;font-size:18px;padding:10px 0;outline:none;transition:border-color .2s;border-radius:0}
+.form input:focus,.form textarea:focus{border-color:var(--acc)}
+.form textarea{resize:none;height:110px}
+.form .btn{margin-top:26px;width:100%;justify-content:center}
+.fstat{margin-top:12px;min-height:18px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mute);flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .clocks{display:none}
+  .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chan{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .nav,.bar .lang.d{display:none}
+  .burger{display:block}
+  .hero{padding-top:84px}
+  .hero-grid{grid-template-columns:1fr;gap:28px;padding:36px 0 28px}
+  .fig{max-width:260px}
+  .hero-low{grid-template-columns:1fr;gap:24px}
+  .ctas{justify-content:flex-start}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat:nth-child(3){padding-inline-start:0}
+  .ix-head{display:none}
+  .row{grid-template-columns:56px minmax(0,1fr);gap:4px 14px;padding:14px 0}
+  .row .th{display:block;grid-row:span 3;width:56px;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+  .row .n{display:none}
+  .row .go{display:none}
+  .row:hover{padding-inline:0;background:none;color:inherit}
+  .row:hover .s,.row:hover .k{color:var(--mute)}
+  .peek{display:none}
+  .views{display:none}
+  .svc{grid-template-columns:1fr;gap:8px;padding:26px 0}
+  .about{grid-template-columns:1fr;gap:32px}
+  .xp{grid-template-columns:1fr;gap:4px}
+  .kit{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c-grid{grid-template-columns:1fr;gap:40px}
+  .sec{padding-top:88px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.h1 .ln>span{transform:none}.rv{opacity:1;transform:none}}
+</style>
 </head>
+<body>
 
-<body class="antialiased">
-    <!-- Elegant Background Blobs -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[var(--bg)] border-b border-[var(--border)]">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
-
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#about" class="nav-link text-sm" data-en="About" data-ar="عني">About</a>
-                <a href="#services" class="nav-link text-sm" data-en="Services" data-ar="خدماتي">Services</a>
-                <a href="#portfolio" class="nav-link text-sm" data-en="Work" data-ar="أعمالي">Work</a>
-                <a href="#experience" class="nav-link text-sm" data-en="Experience" data-ar="خبراتي">Experience</a>
-                <a href="#contact" class="nav-link text-sm" data-en="Contact" data-ar="تواصل">Contact</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-                <button class="lang-toggle hidden md:block" id="langToggle" aria-label="Toggle language">EN /
-                    AR</button>
-                <button class="md:hidden" id="menuBtn" aria-label="Open menu">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.5">
-                        <line x1="3" y1="8" x2="21" y2="8"></line>
-                        <line x1="3" y1="16" x2="21" y2="16"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" class="brand mono">A.Sameh / <span data-en="Index" data-ar="الأرشيف">Index</span></a>
+    <nav class="nav mono">
+      <a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+      <a href="#about" data-en="About" data-ar="عني">About</a>
+      <a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
     </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="absolute top-6 right-6" id="closeMenu" aria-label="Close menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-        </button>
-        <a href="#about" class="mobile-nav-link" data-en="About" data-ar="عني">About</a>
-        <a href="#services" class="mobile-nav-link" data-en="Services" data-ar="خدماتي">Services</a>
-        <a href="#portfolio" class="mobile-nav-link" data-en="Work" data-ar="أعمالي">Work</a>
-        <a href="#experience" class="mobile-nav-link" data-en="Experience" data-ar="خبراتي">Experience</a>
-        <a href="#contact" class="mobile-nav-link" data-en="Contact" data-ar="تواصل">Contact</a>
-        <button class="lang-toggle mt-8" id="langToggleMobile">EN / AR</button>
+    <div class="clocks mono" aria-hidden="true">
+      <span><span data-en="Cairo" data-ar="القاهرة">Cairo</span> <b id="tCai">--:--</b></span>
+      <span><span data-en="Riyadh" data-ar="الرياض">Riyadh</span> <b id="tRiy">--:--</b></span>
+      <span><span data-en="Dubai" data-ar="دبي">Dubai</span> <b id="tDxb">--:--</b></span>
     </div>
+    <button class="lang mono d" id="langBtn" aria-label="Switch language">ع / EN</button>
+    <button class="burger mono" id="burger" aria-label="Open menu" aria-expanded="false" data-en="Menu" data-ar="القائمة">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#work"><b data-en="Work" data-ar="الأعمال">Work</b><span>01</span></a>
+  <a href="#services"><b data-en="Services" data-ar="الخدمات">Services</b><span>02</span></a>
+  <a href="#about"><b data-en="About" data-ar="عني">About</b><span>03</span></a>
+  <a href="#experience"><b data-en="Experience" data-ar="الخبرات">Experience</b><span>04</span></a>
+  <a href="#contact"><b data-en="Contact" data-ar="تواصل">Contact</b><span>05</span></a>
+  <button class="lang mono" id="langBtn2" style="margin-top:24px;align-self:flex-start">ع / EN</button>
+</div>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center relative px-6 pt-32 pb-20">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div class="text-left rtl:text-right order-2 lg:order-1">
-                <div class="mb-6">
-                    <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)]"
-                        data-en="Creative Director & Senior Graphic Designer" data-ar="مدير إبداعي ومصمم جرافيك أول">Creative
-                        Director
-                        & Senior Graphic Designer</span>
-                </div>
-
-                <h1 class="hero-title font-display text-5xl md:text-7xl lg:text-8xl font-light leading-none mb-8">
-                    <span>Abdelrahman</span><br>
-                    <span class="font-semibold">Sameh</span>
-                </h1>
-
-                <p class="hero-subtitle text-lg md:text-xl text-[var(--fg-muted)] max-w-xl mb-12"
-                    data-en="Creative Director & Senior Graphic Designer. I turn ideas into visual identities, campaigns and AI-powered video that drive real business growth. With 4+ years across Egypt, Saudi Arabia and the UAE, I don't just design—I build brands from the ground up."
-                    data-ar="مدير إبداعي ومصمم جرافيك أول. أحول الأفكار إلى هويات بصرية وحملات وفيديوهات بالذكاء الاصطناعي تدفع نمواً تجارياً حقيقياً. بخبرة 4+ سنوات في مصر والسعودية والإمارات، لا أصمم فقط—أبني العلامات التجارية من الصفر.">
-                    Creative Director & Senior Graphic Designer. I turn ideas into visual identities, campaigns and AI-powered video that drive real business growth. With 4+ years across Egypt, Saudi Arabia and the UAE, I don't just design—I build brands from the ground up.
-                </p>
-
-                <div class="hero-buttons flex flex-wrap gap-4">
-                    <a href="#portfolio" class="btn-primary" data-en="View My Work" data-ar="شاهد أعمالي">View My
-                        Work</a>
-                    <a href="#contact" class="btn-secondary" data-en="Contact Me" data-ar="تواصل معي">Contact Me</a>
-                </div>
-            </div>
-
-            <div class="relative order-1 lg:order-2 flex justify-center lg:justify-end">
-                <div
-                    class="relative w-full max-w-md aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--border)] group">
-                    <img src="hero-portrait.webp" alt="Abdelrahman Sameh"
-                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale hover:grayscale-0">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/20 to-transparent pointer-events-none">
-                    </div>
-                </div>
-                <!-- Decorative Frame -->
-                <div
-                    class="absolute -bottom-4 -right-4 w-full h-full border border-[var(--fg)] -z-10 rounded-2xl opacity-20 hidden lg:block">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--fg-muted)]">
-        <span class="text-xs tracking-widest uppercase" data-en="Scroll" data-ar="مرر للأسفل">Scroll</span>
-        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            class="">
-            <path d="M8 4v16M8 20l-4-4M8 20l4-4" />
-        </svg>
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <div class="hero-meta mono">
+      <span><span class="dot"></span><span data-en="Available for new projects" data-ar="متاح لمشاريع جديدة">Available for new projects</span></span>
+      <span data-en="Egypt · KSA · UAE" data-ar="مصر · السعودية · الإمارات">Egypt · KSA · UAE</span>
     </div>
-    </section>
+    <div class="hero-grid">
+      <h1 class="h1">
+        <span class="ln"><span data-en="Design that" data-ar="تصميم">Design that</span></span>
+        <span class="ln"><span><em data-en="sells." data-ar="بيبيع.">sells.</em></span></span>
+      </h1>
+      <figure class="fig">
+        <img src="hero-portrait.webp" alt="Abdelrahman Sameh" width="300" height="375">
+        <figcaption class="mono"><span>Fig.01</span><span>Abdelrahman Sameh</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <div>
+    <div class="hero-low">
+      <p class="lede" data-en="Creative Director and Senior Graphic Designer. I build brand identities, real-estate launch campaigns and AI-powered video for clients across Egypt, Saudi Arabia and the UAE."
+         data-ar="مدير إبداعي ومصمم جرافيك أول. أبني هويات بصرية وحملات إطلاق عقارية وفيديوهات بالذكاء الاصطناعي لعملاء في مصر والسعودية والإمارات.">Creative Director and Senior Graphic Designer. I build brand identities, real-estate launch campaigns and AI-powered video for clients across Egypt, Saudi Arabia and the UAE.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#work"><span data-en="View the index" data-ar="شوف الأعمال">View the index</span> ↓</a>
+        <a class="btn" href="https://wa.me/201069191650" target="_blank" rel="noopener"><span data-en="Start a project" data-ar="ابدأ مشروعك">Start a project</span> ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">4</b><span class="mono"><span data-en="+ years" data-ar="+ سنوات">+ years</span></span></div>
+      <div class="stat"><b data-count="50">50</b><span class="mono"><span data-en="+ projects" data-ar="+ مشروع">+ projects</span></span></div>
+      <div class="stat"><b data-count="30">30</b><span class="mono"><span data-en="+ clients" data-ar="+ عميل">+ clients</span></span></div>
+      <div class="stat"><b data-count="3">3</b><span class="mono"><span data-en="countries" data-ar="دول">countries</span></span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- About Section -->
-    <section id="about" class="py-32 px-6 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-16">
-                <span class="text-xs tracking-[0.5em] uppercase text-[var(--fg-muted)] mb-6 block" data-en="About"
-                    data-ar="عني">About</span>
-                <h2 class="font-display text-5xl md:text-7xl lg:text-8xl font-light leading-[1.1]"
-                    data-en="Building brands that lead markets."
-                    data-ar="أبني علامات تجارية تقود الأسواق.">
-                    Building brands that <span class="font-semibold italic">lead markets</span>.
-                </h2>
-            </div>
+<div class="marq mono" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
 
-            <div class="grid lg:grid-cols-2 gap-16 items-start">
-                <div class="space-y-8">
-                    <p class="text-[var(--fg-muted)] leading-relaxed text-lg"
-                        data-en="I started with a curiosity for how things work—exploring marketing, diving into programming, and eventually finding my true calling in design. That technical background didn't go to waste. Today, it powers everything I create."
-                        data-ar="بدأت بفضول لمعرفة كيفية عمل الأشياء—استكشفت التسويق، وغصت في البرمجة، ووجدت في النهاية دعوتي الحقيقية في التصميم. لم يضيع ذلك الخلفية التقنية. اليوم، تدعم كل شيء أصنعه.">
-                        I started with a curiosity for how things work—exploring marketing, diving into programming, and eventually finding my true calling in design. That technical background didn't go to waste. Today, it powers everything I create.
-                    </p>
-                    <p class="text-[var(--fg-muted)] leading-relaxed text-sm md:text-base"
-                        data-en="For over 4 years, I've been building brands that stand out. From printing houses to real estate giants, I've worked with clients across Egypt, Saudi Arabia, and the UAE. But I'm not just a designer who makes things look good—I build complete brand ecosystems. I create your visual identity, craft compelling content, manage paid ad campaigns, produce professional videos, and even build AI-powered websites. Additionally, I shoot and edit videos, have extensive experience in content creation, and write well-studied scripts to ensure videos achieve maximum views and drive the highest sales. Every element works together to drive results."
-                        data-ar="لأكثر من 4 سنوات، كنت أبني علامات تجارية تبرز. من دور الطباعة إلى عمالقة العقارات، عملت مع عملاء في مصر والسعودية والإمارات. لكنني لست مجرد مصمم يجعل الأشياء تبدو جيدة—أبني نظم علامات تجارية كاملة. أصنع هويتك البصرية، وأصيغ محتوى مقنع، وأدير حملات إعلانية مدفوعة، وأنتج مقاطع فيديو احترافية، وحتى أبني مواقع مدعومة بالذكاء الاصطناعي. بالإضافة إلى أنني أصور وأمنتج ولدي خبرة واسعة في صناعة المحتوى، وأكتب سكربتات مدروسة بعناية لضمان تحقيق الفيديوهات لأعلى المشاهدات وأكبر المبيعات. كل عنصر يعمل معاً لتحقيق النتائج.">
-                        For over 4 years, I've been building brands that stand out. From printing houses to real estate giants, I've worked with clients across Egypt, Saudi Arabia, and the UAE. But I'm not just a designer who makes things look good—I build complete brand ecosystems. I create your visual identity, craft compelling content, manage paid ad campaigns, produce professional videos, and even build AI-powered websites. Additionally, I shoot and edit videos, have extensive experience in content creation, and write well-studied scripts to ensure videos achieve maximum views and drive the highest sales. Every element works together to drive results.
-                    </p>
-                </div>
+<section class="sec wrap" id="work">
+  <div class="sec-head">
+    <div><span class="tag mono">01 / <span data-en="Index" data-ar="الأرشيف">Index</span></span>
+      <h2 class="h2" data-en="Selected work" data-ar="أعمال مختارة">Selected work</h2></div>
+    <div class="tools mono" id="filters"></div>
+  </div>
+  <div class="list" id="list">
+    <div class="ix-head mono"><span>No.</span><span data-en="Project" data-ar="المشروع">Project</span><span data-en="Deliverable" data-ar="المُخرَج">Deliverable</span><span data-en="Discipline" data-ar="المجال">Discipline</span><span></span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><a class="btn" href="https://www.behance.net/abdulrsameh7" target="_blank" rel="noopener"><span data-en="Full archive on Behance" data-ar="الأرشيف الكامل على بيهانس">Full archive on Behance</span> ↗</a></div>
+</section>
+<div class="peek" id="peek"><img alt=""></div>
 
-                <div class="space-y-12">
-                    <p class="text-[var(--fg-muted)] leading-relaxed text-sm md:text-base italic border-l-2 border-[var(--border)] pl-10"
-                        data-en="I'm also the co-founder of Digital Lab, a digital agency helping businesses grow and monetize their online presence. When I'm not creating for clients, I'm creating for my community—running a YouTube channel where I break down complex topics like body language using whiteboard animation. My Computer Science studies keep me ahead of the curve. While others follow trends, I'm already using AI tools and cutting-edge technology to give my clients a competitive edge."
-                        data-ar="أنا أيضاً شريك مؤسس في Digital Lab، وكالة رقمية تساعد الشركات على النمو وتحقيق الربح من حضورها على الإنترنت. عندما لا أصنع لعملائي، أصنع لمجتمعي—أدير قناة يوتيوب حيث أحلل مواضيع معقدة مثل لغة الجسد باستخدام الرسوم البيضاء المتحركة. دراساتي في علوم الحاسب تبقيني في المقدمة. بينما يتبع الآخرون الاتجاهات، أنا أستخدم بالفعل أدوات الذكاء الاصطناعي والتكنولوجيا المتطورة لمنح عملائي ميزة تنافسية.">
-                        I'm also the co-founder of Digital Lab, a digital agency helping businesses grow and monetize their online presence. When I'm not creating for clients, I'm creating for my community—running a YouTube channel where I break down complex topics like body language using whiteboard animation. My Computer Science studies keep me ahead of the curve. While others follow trends, I'm already using AI tools and cutting-edge technology to give my clients a competitive edge.
-                    </p>
+<section class="sec wrap" id="services">
+  <div class="sec-head"><div><span class="tag mono">02 / <span data-en="Services" data-ar="الخدمات">Services</span></span>
+    <h2 class="h2" data-en="What I do" data-ar="بعمل إيه">What I do</h2></div></div>
+  <div id="svcs"></div>
+</section>
 
-                    <div class="grid grid-cols-3 gap-8 pt-12 border-t border-[var(--border)]">
-                        <div>
-                            <span class="font-display text-4xl font-semibold block">4+</span>
-                            <p class="text-xs tracking-widest text-[var(--fg-muted)] mt-2 uppercase"
-                                data-en="Years Exp." data-ar="خبرة">Years Exp.</p>
-                        </div>
-                        <div>
-                            <span class="font-display text-4xl font-semibold block">50+</span>
-                            <p class="text-xs tracking-widest text-[var(--fg-muted)] mt-2 uppercase" data-en="Projects"
-                                data-ar="مشروع">Projects</p>
-                        </div>
-                        <div>
-                            <span class="font-display text-4xl font-semibold block">30+</span>
-                            <p class="text-xs tracking-widest text-[var(--fg-muted)] mt-2 uppercase" data-en="Clients"
-                                data-ar="عميل">Clients</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="sec wrap" id="about">
+  <div class="sec-head"><div><span class="tag mono">03 / <span data-en="About" data-ar="عني">About</span></span>
+    <h2 class="h2" data-en="Building brands that lead markets." data-ar="أبني علامات تجارية تقود الأسواق.">Building brands that lead markets.</h2></div></div>
+  <div class="about">
+    <div>
+      <p class="big" data-en="I started curious about how things work: marketing first, then programming, then design. That technical background still powers everything I make."
+         data-ar="بدأت بفضول لمعرفة إزاي الحاجات بتشتغل: التسويق الأول، بعدين البرمجة، وبعدين التصميم. الخلفية التقنية دي لسه بتحرك كل حاجة بعملها.">I started curious about how things work: marketing first, then programming, then design. That technical background still powers everything I make.</p>
+      <p class="note" data-en="Co-founder of Digital Lab, a digital agency helping businesses grow online. I also run a YouTube channel that explains topics like body language through whiteboard animation."
+         data-ar="شريك مؤسس في Digital Lab، وكالة رقمية بتساعد الشركات تكبر أونلاين. وبقدّم قناة يوتيوب بتشرح مواضيع زي لغة الجسد بالرسوم المتحركة على السبورة البيضاء.">Co-founder of Digital Lab, a digital agency helping businesses grow online. I also run a YouTube channel that explains topics like body language through whiteboard animation.</p>
+    </div>
+    <div class="sm">
+      <p data-en="For over four years I've built brands for printing houses, retailers, contractors and some of the biggest names in Gulf real estate. I don't stop at the logo: I build the whole system, from identity and content to paid campaigns, video production and AI-powered websites."
+         data-ar="لأكتر من 4 سنين ببني علامات تجارية لمطابع ومحلات ومقاولين ولأكبر أسماء العقارات في الخليج. مش بقف عند اللوجو: ببني النظام كله، من الهوية والمحتوى للحملات المدفوعة وإنتاج الفيديو والمواقع بالذكاء الاصطناعي.">For over four years I've built brands for printing houses, retailers, contractors and some of the biggest names in Gulf real estate. I don't stop at the logo: I build the whole system, from identity and content to paid campaigns, video production and AI-powered websites.</p>
+      <p data-en="I shoot, edit and write the scripts myself, so every video is built to be watched to the end and to sell. At Nubaro, every idea, script, shoot, direction and edit behind the cinematic videos was mine, from the first line on paper to the final cut. While others follow trends, I'm already using the newest AI tools to give clients an edge."
+         data-ar="بصوّر وبمنتج وبكتب السكريبت بنفسي، فكل فيديو معمول عشان يتشاف للآخر ويبيع. في نوبارو، كل فكرة وسكريبت وتصوير وإخراج ومونتاج في الفيديوهات السينمائية كان شغلي، من أول سطر على الورق لحد النسخة النهائية. وفي الوقت اللي غيري بيتبع التريند، أنا بستخدم أحدث أدوات الذكاء الاصطناعي عشان أدي عملائي ميزة.">I shoot, edit and write the scripts myself, so every video is built to be watched to the end and to sell. At Nubaro, every idea, script, shoot, direction and edit behind the cinematic videos was mine, from the first line on paper to the final cut. While others follow trends, I'm already using the newest AI tools to give clients an edge.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Mission & Vision Section -->
-    <section id="mission-vision" class="py-32 px-6 bg-[var(--bg-secondary)]">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div>
-                    <span class="text-xs tracking-[0.5em] uppercase text-[var(--fg-muted)] mb-6 block" data-en="My Mission"
-                        data-ar="مهمتي">My Mission</span>
-                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-light leading-[1.1] mb-8"
-                        data-en="Design that performs."
-                        data-ar="تصميم يؤدي.">
-                        Design that <span class="font-semibold italic">performs</span>.
-                    </h2>
-                    <p class="text-[var(--fg-muted)] leading-relaxed text-lg"
-                        data-en="To empower businesses with design that doesn't just look exceptional—it performs. I create brand experiences that connect, convert, and create lasting impact. Every pixel serves a purpose. Every campaign drives growth."
-                        data-ar="تمكين الشركات بتصميم لا يبدو استثنائياً فحسب—بل يؤدي. أصنع تجارب علامة تجارية تتواصل، وتحول، وتخلق تأثيراً دائماً. كل بكسل يخدم هدفاً. كل حملة تدفع النمو.">
-                        To empower businesses with design that doesn't just look exceptional—it performs. I create brand experiences that connect, convert, and create lasting impact. Every pixel serves a purpose. Every campaign drives growth.
-                    </p>
-                </div>
+<section class="sec wrap" id="experience">
+  <div class="sec-head"><div><span class="tag mono">04 / <span data-en="Experience" data-ar="الخبرات">Experience</span></span>
+    <h2 class="h2" data-en="Track record" data-ar="المسيرة">Track record</h2></div></div>
+  <div id="xps"></div>
+  <div class="kit mono" id="kit"></div>
+</section>
 
-                <div>
-                    <span class="text-xs tracking-[0.5em] uppercase text-[var(--fg-muted)] mb-6 block" data-en="My Vision"
-                        data-ar="رؤيتي">My Vision</span>
-                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-light leading-[1.1] mb-8"
-                        data-en="Redefining creative partnerships."
-                        data-ar="إعادة تعريف الشراكات الإبداعية.">
-                        Redefining <span class="font-semibold italic">creative partnerships</span>.
-                    </h2>
-                    <p class="text-[var(--fg-muted)] leading-relaxed text-lg"
-                        data-en="I see a future where design, technology, and strategy merge seamlessly—where every brand I touch becomes a market leader. From Cairo to Riyadh to Dubai, I'm building the next generation of iconic brands."
-                        data-ar="أرى مستقبلاً حيث يندمج التصميم والتكنولوجيا والاستراتيجية بسلاسة—حيث تصبح كل علامة تجارية ألمسها قائداً للسوق. من القاهرة إلى الرياض إلى دبي، أبني الجيل القادم من العلامات التجارية الأيقونية.">
-                        I see a future where design, technology, and strategy merge seamlessly—where every brand I touch becomes a market leader. From Cairo to Riyadh to Dubai, I'm building the next generation of iconic brands.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="sec wrap" id="clients">
+  <div class="sec-head"><div><span class="tag mono">05 / <span data-en="Clients" data-ar="العملاء">Clients</span></span>
+    <h2 class="h2" data-en="Trusted by" data-ar="شركاء النجاح">Trusted by</h2></div></div>
+  <div class="logos" id="logos"></div>
+</section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-32 px-6 bg-[var(--bg-secondary)]">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20">
-                <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block" data-en="Services"
-                    data-ar="خدماتي">Services</span>
-                <h2 class="font-display text-4xl md:text-6xl font-light" data-en="What I Do" data-ar="ما أفعله">What I
-                    Do</h2>
-            </div>
+<section class="sec wrap" id="channels">
+  <div class="sec-head"><div><span class="tag mono">06 / <span data-en="Elsewhere" data-ar="في أماكن تانية">Elsewhere</span></span>
+    <h2 class="h2" data-en="Follow the work" data-ar="تابع الشغل">Follow the work</h2></div></div>
+  <div class="chan mono">
+    <a href="https://www.behance.net/abdulrsameh7" target="_blank" rel="noopener">Behance <span>↗</span></a>
+    <a href="https://www.linkedin.com/in/adulrahman-sameh-a5684a2b6" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+    <a href="https://www.instagram.com/abdulrsameh7" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+    <a href="https://www.tiktok.com/@abdulrsameh7" target="_blank" rel="noopener">TikTok <span>↗</span></a>
+    <a href="https://www.youtube.com/channel/UClklZ4xKuPOvGpRlLOWBKpw" target="_blank" rel="noopener">YouTube <span>↗</span></a>
+    <a href="https://www.facebook.com/abdulrsameh7" target="_blank" rel="noopener">Facebook <span>↗</span></a>
+  </div>
+</section>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="service-card">
-                    <span class="service-number">01</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="Branding & Visual Identity"
-                        data-ar="العلامة التجارية والهوية البصرية">Branding & Visual Identity</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="Complete brand identity systems including logos, color palettes, typography, and comprehensive brand guidelines."
-                        data-ar="أنظمة هوية العلامة التجارية الكاملة بما في ذلك الشعارات ولوحات الألوان والطباعة وإرشادات العلامة التجارية الشاملة.">
-                        Complete brand identity systems including logos, color palettes, typography, and comprehensive
-                        brand guidelines.
-                    </p>
-                </div>
+<section class="contact wrap" id="contact">
+  <span class="tag mono">07 / <span data-en="Contact" data-ar="تواصل">Contact</span></span>
+  <h2 class="cta-big"><a href="https://wa.me/201069191650" target="_blank" rel="noopener"><span data-en="Let's build" data-ar="يلا نبني">Let's build</span><br><span class="acc" data-en="something. ↗" data-ar="حاجة. ↗">something. ↗</span></a></h2>
+  <div class="c-grid">
+    <div class="c-links">
+      <a href="https://wa.me/201069191650" target="_blank" rel="noopener"><b>WhatsApp</b><span>+20 106 919 1650 ↗</span></a>
+      <a href="tel:+201069191650"><b data-en="Phone" data-ar="تليفون">Phone</b><span dir="ltr">+20 106 919 1650</span></a>
+      <a href="mailto:abedelsaba504@gmail.com"><b data-en="Email" data-ar="إيميل">Email</b><span>abedelsaba504@gmail.com</span></a>
+      <a href="https://www.behance.net/abdulrsameh7" target="_blank" rel="noopener"><b>Behance</b><span>abdulrsameh7 ↗</span></a>
+    </div>
+    <form class="form" id="form" action="https://formspree.io/f/mjgpvwrq" method="POST">
+      <label class="mono" for="fn" data-en="Name" data-ar="الاسم">Name</label><input id="fn" name="name" required>
+      <label class="mono" for="fe" data-en="Email" data-ar="الإيميل">Email</label><input id="fe" type="email" name="email" required>
+      <label class="mono" for="fm" data-en="About the project" data-ar="عن المشروع">About the project</label><textarea id="fm" name="message" required></textarea>
+      <button class="btn pri" type="submit"><span data-en="Send message" data-ar="ابعت الرسالة">Send message</span> →</button>
+      <p class="fstat mono" id="fstat" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-                <div class="service-card">
-                    <span class="service-number">02</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="Social Media Design" data-ar="تصميم وسائل التواصل">
-                        Social Media Design</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="Strategic social media content and templates that drive engagement and build consistent brand presence."
-                        data-ar="محتوى وقوالب وسائل التواصل الاجتماعي الاستراتيجية التي تدفع التفاعل وتبني حضوراً متسقاً للعلامة التجارية.">
-                        Strategic social media content and templates that drive engagement and build consistent brand
-                        presence.
-                    </p>
-                </div>
+<footer><div class="wrap mono">
+  <span>© <span id="yr">2026</span> Abdelrahman Sameh</span>
+  <span data-en="Creative Director · Senior Graphic Designer" data-ar="مدير إبداعي · مصمم جرافيك أول">Creative Director · Senior Graphic Designer</span>
+  <a href="#top" data-en="Back to top ↑" data-ar="لفوق ↑">Back to top ↑</a>
+</div></footer>
 
-                <div class="service-card">
-                    <span class="service-number">03</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="AI Video & Motion"
-                        data-ar="فيديو بالذكاء الاصطناعي وموشن">AI Video & Motion</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="AI-generated property films, reels, podcast edits and motion graphics—from script to final cut, in English and Arabic."
-                        data-ar="أفلام عقارية بالذكاء الاصطناعي، ريلز، مونتاج بودكاست وموشن جرافيك—من السكريبت حتى النسخة النهائية، بالعربية والإنجليزية.">
-                        AI-generated property films, reels, podcast edits and motion graphics—from script to final cut, in English and Arabic.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-number">04</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="Content Creation" data-ar="صناعة المحتوى">Content
-                        Creation</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="Strategic content planning and creation that connects with your audience and supports business goals."
-                        data-ar="تخطيط وإنشاء المحتوى الاستراتيجي الذي يتواصل مع جمهورك ويدعم أهداف العمل.">
-                        Strategic content planning and creation that connects with your audience and supports business
-                        goals.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-number">05</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="Digital Marketing" data-ar="التسويق الرقمي">Digital
-                        Marketing</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="Data-driven marketing strategies including paid advertising campaigns and performance optimization."
-                        data-ar="استراتيجيات تسويقية مبنية على البيانات بما في ذلك حملات الإعلانات المدفوعة وتحسين الأداء.">
-                        Data-driven marketing strategies including paid advertising campaigns and performance
-                        optimization.
-                    </p>
-                </div>
-
-                <div class="service-card">
-                    <span class="service-number">06</span>
-                    <h3 class="font-display text-2xl mb-4" data-en="AI-Powered Websites"
-                        data-ar="مواقع بالذكاء الاصطناعي">AI-Powered Websites</h3>
-                    <p class="text-[var(--fg-muted)] text-sm leading-relaxed"
-                        data-en="Modern, intelligent websites built with cutting-edge AI tools for enhanced user experiences."
-                        data-ar="مواقع حديثة وذكية مبنية بأحدث أدوات الذكاء الاصطناعي لتجارب مستخدم محسنة.">
-                        Modern, intelligent websites built with cutting-edge AI tools for enhanced user experiences.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block" data-en="Portfolio"
-                    data-ar="أعمالي">Portfolio</span>
-                <h2 class="font-display text-4xl md:text-6xl font-light mb-8" data-en="Selected Works"
-                    data-ar="أعمال مختارة">Selected Works</h2>
-
-                <div class="flex flex-wrap justify-center gap-2" id="categoryFilter">
-                    <button class="category-btn active" data-category="all" data-en="All" data-ar="الكل">All</button>
-                    <button class="category-btn" data-category="realestate" data-en="Real Estate"
-                        data-ar="عقارات">Real Estate</button>
-                    <button class="category-btn" data-category="identity" data-en="Visual Identity"
-                        data-ar="هويات بصرية">Visual Identity</button>
-                    <button class="category-btn" data-category="social" data-en="Social Media"
-                        data-ar="سوشيال ميديا">Social Media</button>
-                    <button class="category-btn" data-category="print" data-en="Prints"
-                        data-ar="مطبوعات">Prints</button>
-                    <button class="category-btn" data-category="video" data-en="Videos"
-                        data-ar="فيديوهات">Videos</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="portfolioGrid">
-                <!-- Portfolio items will be rendered by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="py-32 px-6 bg-[var(--bg-secondary)]">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-16">
-                <div>
-                    <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block"
-                        data-en="Experience" data-ar="خبراتي">Experience</span>
-                    <h2 class="font-display text-4xl md:text-6xl font-light mb-12" data-en="Professional Journey"
-                        data-ar="المسيرة المهنية">Professional Journey</h2>
-
-                    <div class="space-y-0" id="timeline">
-                        <!-- Timeline items rendered by JS -->
-                    </div>
-                </div>
-
-                <div>
-                    <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block" data-en="Skills"
-                        data-ar="مهاراتي">Skills</span>
-                    <h2 class="font-display text-4xl md:text-6xl font-light mb-12" data-en="Tools & Expertise"
-                        data-ar="الأدوات والخبرات">Tools & Expertise</h2>
-
-                    <div class="space-y-8" id="skillsContainer">
-                        <!-- Skills rendered by JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Partners Section -->
-    <section id="partners" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block"
-                    data-en="Success Partners" data-ar="شركاء النجاح">Success Partners</span>
-                <h2 class="font-display text-4xl md:text-6xl font-light" data-en="Trusted By" data-ar="موثود من قبل">
-                    Trusted By</h2>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="partnersGrid">
-                <!-- Partners rendered by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Content Creator Section -->
-    <section id="creator" class="py-32 px-6 bg-[var(--bg-secondary)] relative overflow-hidden">
-        <!-- Decorative background text -->
-        <div
-            class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none overflow-hidden">
-            <span class="font-display text-[20vw] font-bold leading-none translate-y-20">KNOWLEDGE</span>
-        </div>
-
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-20">
-                <span class="text-xs tracking-[0.5em] uppercase text-[var(--fg-muted)] mb-6 block"
-                    data-en="Content Creator" data-ar="صانع محتوى">Content Creator</span>
-                <h2 class="font-display text-5xl md:text-8xl font-light mb-8" data-en="Sharing Knowledge"
-                    data-ar="مشاركة المعرفة">Sharing Knowledge</h2>
-                <p class="text-[var(--fg-muted)] text-lg leading-relaxed"
-                    data-en="I create educational content about design, marketing, and technology, helping aspiring creatives develop their skills and build successful careers in the creative industry."
-                    data-ar="أنشئ محتوى تعليمي عن التصميم والتسويق والتكنولوجيا، لمساعدة المبدعين الطموحين على تطوير مهاراتهم وبناء مسارات مهنية ناجحة في صناعة الإبداع.">
-                    I create educational content about design, marketing, and technology, helping aspiring creatives
-                    develop their skills and build successful careers in the creative industry.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/adulrahman-sameh-a5684a2b6" target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">LinkedIn</span>
-                </a>
-
-                <!-- Behance -->
-                <a href="https://www.behance.net/abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">Behance</span>
-                </a>
-
-                <!-- TikTok -->
-                <a href="https://www.tiktok.com/@abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">TikTok</span>
-                </a>
-
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">Instagram</span>
-                </a>
-
-                <!-- Facebook -->
-                <a href="https://www.facebook.com/abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">Facebook</span>
-                </a>
-
-                <!-- YouTube -->
-                <a href="https://www.youtube.com/channel/UClklZ4xKuPOvGpRlLOWBKpw" target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex flex-col items-center justify-center p-8 bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--fg)] transition-all duration-500 group rounded-xl">
-                    <div
-                        class="w-12 h-12 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500 text-[var(--fg-muted)] group-hover:text-[var(--fg)]">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                        </svg>
-                    </div>
-                    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">YouTube</span>
-                </a>
-            </div>
-
-            <div class="mt-20 text-center">
-                <span
-                    class="inline-flex items-center py-2 px-6 rounded-full border border-[var(--border)] text-[10px] tracking-widest uppercase text-[var(--fg-muted)] bg-[var(--bg)]/50 backdrop-blur-sm">
-                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full inline-block mr-2"></span>
-                    <span data-en="Educational content coming soon" data-ar="المحتوى التعليمي قريباً">Educational
-                        content coming soon</span>
-                </span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block"
-                    data-en="Testimonials" data-ar="آراء العملاء">Testimonials</span>
-                <h2 class="font-display text-4xl md:text-6xl font-light" data-en="Client Words" data-ar="كلمات العملاء">
-                    Client Words</h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="testimonialsGrid">
-                <!-- Testimonials rendered by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 px-6 bg-[var(--bg-secondary)]">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-16">
-                <div>
-                    <span class="text-xs tracking-[0.3em] uppercase text-[var(--fg-muted)] mb-4 block" data-en="Contact"
-                        data-ar="تواصل">Contact</span>
-                    <h2 class="font-display text-4xl md:text-6xl font-light mb-6" data-en="Let's Work Together"
-                        data-ar="لنعمل معاً">Let's Work Together</h2>
-                    <p class="text-[var(--fg-muted)] mb-8 leading-relaxed"
-                        data-en="Ready to elevate your brand? I'd love to hear about your project. Fill out the form or reach out directly."
-                        data-ar="مستعد لرفع مستوى علامتك التجارية؟ أود أن أسمع عن مشروعك. املأ النموذج أو تواصل مباشرة.">
-                        Ready to elevate your brand? I'd love to hear about your project. Fill out the form or reach out
-                        directly.
-                    </p>
-
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="https://wa.me/201069191650" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-3 btn-primary">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                            </svg>
-                            <span data-en="Chat on WhatsApp" data-ar="تحدث على واتساب">Chat on WhatsApp</span>
-                        </a>
-                        <a href="tel:+201069191650"
-                            class="text-sm text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors inline-flex items-center gap-2">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.27-2.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                            </svg>
-                            +20 106 919 1650
-                        </a>
-                        <a href="mailto:abedelsaba504@gmail.com"
-                            class="text-sm text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors inline-flex items-center gap-2">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                </path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                            abedelsaba504@gmail.com
-                        </a>
-                    </div>
-                </div>
-
-                <form class="space-y-8" id="contactForm" action="https://formspree.io/f/mjgpvwrq"
-                    method="POST">
-                    <div>
-                        <input type="text" name="name" class="form-input" placeholder="Name" required
-                            data-en-placeholder="Name" data-ar-placeholder="الاسم" aria-label="Name">
-                    </div>
-                    <div>
-                        <input type="email" name="email" class="form-input" placeholder="Email" required
-                            data-en-placeholder="Email" data-ar-placeholder="البريد الإلكتروني" aria-label="Email">
-                    </div>
-                    <div>
-                        <input type="text" name="subject" class="form-input" placeholder="Subject"
-                            data-en-placeholder="Subject" data-ar-placeholder="الموضوع" aria-label="Subject">
-                    </div>
-                    <div>
-                        <textarea name="message" class="form-input resize-none h-32" placeholder="Message" required
-                            data-en-placeholder="Message" data-ar-placeholder="رسالتك" aria-label="Message"></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary w-full" data-en="Send Message" data-ar="أرسل الرسالة">Send
-                        Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 px-6 border-t border-[var(--border)]">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="font-display text-xl font-semibold">Abdelrahman Sameh</div>
-                <div class="flex items-center gap-6">
-                    <a href="https://www.linkedin.com/in/adulrahman-sameh-a5684a2b6" target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors" aria-label="LinkedIn">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.behance.net/abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                        class="text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors" aria-label="Behance">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/abdulrsameh7" target="_blank" rel="noopener noreferrer"
-                        class="text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors" aria-label="Instagram">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                </div>
-                <p class="text-sm text-[var(--fg-muted)]" data-en="All rights reserved 2024"
-                    data-ar="جميع الحقوق محفوظة 2024">All rights reserved 2024</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Data
+<script>
         const portfolioData = [
             { id: 101, categories: ['realestate', 'social', 'video'], title: 'Binghatti Collection', subtitle: 'Social Media & Reels', en_subtitle: 'Social Media & Reels', ar_subtitle: 'سوشيال ميديا وريلز', image: 'work-4fr-binghatti-collection.jpg', link: 'https://www.behance.net/gallery/259361313' },
             { id: 102, categories: ['realestate', 'social', 'video'], title: 'Aldar Athlon', subtitle: 'Launch Campaign', en_subtitle: 'Launch Campaign', ar_subtitle: 'حملة إطلاق', image: 'work-4fr-aldar-athlon.jpg', link: 'https://www.behance.net/gallery/259362373' },
@@ -1167,6 +411,30 @@
             { id: 109, categories: ['realestate', 'social', 'video'], title: '4FR Agents', subtitle: 'Agent Campaign', en_subtitle: 'Agent Campaign', ar_subtitle: 'حملة الوكلاء', image: 'work-4fr-agents-campaign.jpg', link: 'https://www.behance.net/gallery/259363807' },
             { id: 110, categories: ['realestate', 'social'], title: 'Instagram Carousels', subtitle: 'Real Estate Carousels', en_subtitle: 'Real Estate Carousels', ar_subtitle: 'كاروسيل عقاري', image: 'work-4fr-instagram-carousels.jpg', link: 'https://www.behance.net/gallery/259364657' },
             { id: 111, categories: ['realestate', 'social'], title: '4Front Social Media', subtitle: 'Posts & Stories', en_subtitle: 'Posts & Stories', ar_subtitle: 'بوستات وستوريز', image: 'work-4fr-social-media-design.jpg', link: 'https://www.behance.net/gallery/259364773' },
+            { id: 200, categories: ['realestate', 'social', 'video'], title: 'Aldar Dubai', subtitle: 'Motion & Launch Campaign', en_subtitle: 'Motion & Launch Campaign', ar_subtitle: 'موشن وحملة إطلاق', image: 'work-4fr-aldar-dubai.jpg', link: 'https://www.behance.net/gallery/259371705' },
+            { id: 201, categories: ['realestate', 'social'], title: '4FR Interactive Carousels', subtitle: 'Carousels & Statics', en_subtitle: 'Carousels & Statics', ar_subtitle: 'كاروسيل وتصاميم ثابتة', image: 'work-4fr-interactive-carousels.jpg', link: 'https://www.behance.net/gallery/259370761' },
+            { id: 202, categories: ['social', 'video'], title: 'Nubaro Marketing', subtitle: 'Agency Social Media', en_subtitle: 'Agency Social Media', ar_subtitle: 'سوشيال ميديا لوكالة تسويق', image: 'work-nubaro-marketing.jpg', link: 'https://www.behance.net/gallery/259372183' },
+            { id: 203, categories: ['social', 'video'], title: 'Nubaro Motors', subtitle: 'Car Listings & Social', en_subtitle: 'Car Listings & Social', ar_subtitle: 'إعلانات سيارات وسوشيال', image: 'work-nubaro-motors.jpg', link: 'https://www.behance.net/gallery/259372517' },
+            { id: 204, categories: ['identity'], title: 'Nubaro Website', subtitle: 'Art Direction & AI Imagery', en_subtitle: 'Art Direction & AI Imagery', ar_subtitle: 'إخراج فني وصور بالذكاء الاصطناعي', image: 'work-nubaro-website.jpg', link: 'https://www.behance.net/gallery/259374879' },
+            { id: 205, categories: ['realestate', 'video'], title: 'Sakan', subtitle: 'Real Estate Agent Reels', en_subtitle: 'Real Estate Agent Reels', ar_subtitle: 'ريلز وكلاء عقاريين', image: 'work-sakan-reels.jpg', link: 'https://www.behance.net/gallery/259379793' },
+            { id: 206, categories: ['realestate', 'social'], title: 'Al Noor 2026', subtitle: 'Social Media Design', en_subtitle: 'Social Media Design', ar_subtitle: 'تصميم سوشيال ميديا', image: 'work-alnoor-social-2026.jpg', link: 'https://www.behance.net/gallery/259370307' },
+            { id: 207, categories: ['realestate', 'video'], title: 'Al Noor Construction', subtitle: 'Reels & AI Film', en_subtitle: 'Reels & AI Film', ar_subtitle: 'ريلز وفيلم بالذكاء الاصطناعي', image: 'work-alnoor-construction.jpg', link: 'https://www.behance.net/gallery/259374691' },
+            { id: 208, categories: ['realestate', 'video'], title: 'Al Noor Hamada', subtitle: 'Animated Series & Commercial', en_subtitle: 'Animated Series & Commercial', ar_subtitle: 'مسلسل أنيميشن وإعلان', image: 'work-alnoor-hamada.jpg', link: 'https://www.behance.net/gallery/259373881' },
+            { id: 209, categories: ['social', 'video'], title: 'MTS', subtitle: 'Maintenance & Fit-Out Content', en_subtitle: 'Maintenance & Fit-Out Content', ar_subtitle: 'محتوى صيانة وتشطيبات', image: 'work-mts.jpg', link: 'https://www.behance.net/gallery/259370661' },
+            { id: 210, categories: ['video'], title: 'Al Amir Al Saudi', subtitle: 'Reels & AI Ad Films', en_subtitle: 'Reels & AI Ad Films', ar_subtitle: 'ريلز وإعلانات بالذكاء الاصطناعي', image: 'work-alamir-reels.jpg', link: 'https://www.behance.net/gallery/259378889' },
+            { id: 211, categories: ['social'], title: 'Al Amir Summer 26', subtitle: 'Social & AI Shoot', en_subtitle: 'Social & AI Shoot', ar_subtitle: 'سوشيال وتصوير بالذكاء الاصطناعي', image: 'work-alamir-summer26.jpg', link: 'https://www.behance.net/gallery/259375019' },
+            { id: 212, categories: ['video', 'social'], title: 'MOXI', subtitle: 'AI Virtual Influencer', en_subtitle: 'AI Virtual Influencer', ar_subtitle: 'مؤثرة افتراضية بالذكاء الاصطناعي', image: 'work-moxi.jpg', link: 'https://www.behance.net/gallery/259375403' },
+            { id: 213, categories: ['video'], title: 'Al Harakat', subtitle: 'AI Animated Lesson', en_subtitle: 'AI Animated Lesson', ar_subtitle: 'درس أنيميشن بالذكاء الاصطناعي', image: 'work-alharakat.jpg', link: 'https://www.behance.net/gallery/259375889' },
+            { id: 214, categories: ['video'], title: 'Al Rahma Academy', subtitle: 'Graduation & Story Films', en_subtitle: 'Graduation & Story Films', ar_subtitle: 'أفلام تخرج وقصص', image: 'work-alrahma.jpg', link: 'https://www.behance.net/gallery/259376571' },
+            { id: 215, categories: ['social', 'video'], title: 'Digital Lab 2026', subtitle: 'AI Brand Film & Social', en_subtitle: 'AI Brand Film & Social', ar_subtitle: 'فيلم براند وسوشيال', image: 'work-digitallab-2026.jpg', link: 'https://www.behance.net/gallery/259377839' },
+            { id: 216, categories: ['identity', 'video'], title: 'Media Power', subtitle: 'Brand Identity & AI Film', en_subtitle: 'Brand Identity & AI Film', ar_subtitle: 'هوية بصرية وفيلم بالذكاء الاصطناعي', image: 'work-mediapower.jpg', link: 'https://www.behance.net/gallery/259378091' },
+            { id: 217, categories: ['identity'], title: 'Logofolio 2026', subtitle: 'Logo & Identity Collection', en_subtitle: 'Logo & Identity Collection', ar_subtitle: 'مجموعة شعارات وهويات', image: 'work-logofolio-2026.jpg', link: 'https://www.behance.net/gallery/259377067' },
+            { id: 218, categories: ['identity'], title: 'Dukkan Saudi', subtitle: 'E-commerce Brand Identity', en_subtitle: 'E-commerce Brand Identity', ar_subtitle: 'هوية متجر إلكتروني', image: 'work-dukkan.jpg', link: 'https://www.behance.net/gallery/259376671' },
+            { id: 219, categories: ['identity', 'print'], title: 'Hamza Store', subtitle: 'Sports Nutrition Identity', en_subtitle: 'Sports Nutrition Identity', ar_subtitle: 'هوية مكملات رياضية', image: 'work-hamza-store.jpg', link: 'https://www.behance.net/gallery/259376797' },
+            { id: 220, categories: ['identity'], title: 'Mashareek', subtitle: 'Logo & Web App UI', en_subtitle: 'Logo & Web App UI', ar_subtitle: 'شعار وواجهة تطبيق ويب', image: 'work-mashareek.jpg', link: 'https://www.behance.net/gallery/259377189' },
+            { id: 221, categories: ['social'], title: 'KHA Perfumes', subtitle: 'Campaign Banners', en_subtitle: 'Campaign Banners', ar_subtitle: 'بانرات حملة عطور', image: 'work-kha-perfumes.jpg', link: 'https://www.behance.net/gallery/259376963' },
+            { id: 222, categories: ['identity', 'print'], title: 'Omran', subtitle: 'Logo & Label Design', en_subtitle: 'Logo & Label Design', ar_subtitle: 'شعار وتصميم ملصقات', image: 'work-omran.jpg', link: 'https://www.behance.net/gallery/259377397' },
+            { id: 223, categories: ['identity', 'print'], title: 'Rakhaa', subtitle: 'Product Labels & Logo', en_subtitle: 'Product Labels & Logo', ar_subtitle: 'ملصقات منتجات وشعار', image: 'work-rakhaa.jpg', link: 'https://www.behance.net/gallery/259377291' },
             { id: 1, category: 'identity', title: 'SoulSip Branding', subtitle: 'Logo & Visual Identity', en_subtitle: 'Logo & Visual Identity', ar_subtitle: 'شعار وهوية بصرية', image: 'ff49be237588661.69036d0925e91 (1).jpg', link: 'https://www.behance.net/gallery/237588661/SoulSip-Branding-Logo-Design-Visual-Identity' },
             { id: 2, category: 'identity', title: 'KAMF Identity', subtitle: 'Brand Design', en_subtitle: 'Brand Design', ar_subtitle: 'تصميم العلامة التجارية', image: '651223237413861.69006363abb94 (1).jpg', link: 'https://www.behance.net/gallery/237413861/Logo-Visual-Identity-Design-for-KAMF' },
             { id: 3, category: 'identity', title: 'CHI BOX', subtitle: 'Branding & Packaging', en_subtitle: 'Branding & Packaging', ar_subtitle: 'هوية وتغليف', image: 'a434b9237252467.68fcb997ecddd (1).jpg', link: 'https://www.behance.net/gallery/237252467/CHI-BOX-Brand-Identity-Packaging-Design' },
@@ -1273,265 +541,153 @@
             'p19.png', 'p20.png', 'p21.png', 'p22.png', 'p23.png', 'logo.png'
         ];
 
-        const testimonialsData = [
-            { name: 'Ahmed Hassan', role: 'CEO, Tech Solutions', text: 'Exceptional work that exceeded our expectations. The attention to detail and creative vision transformed our brand.' },
-            { name: 'Sara Mohamed', role: 'Marketing Director', text: 'A true professional who understands both design and marketing strategy. Highly recommended for any brand project.' },
-            { name: 'Omar Farouk', role: 'Startup Founder', text: 'The brand identity created for our startup perfectly captured our vision. Outstanding creativity and execution.' },
-        ];
 
-        // Initialize
-        let currentLang = 'en';
-        let isDark = false;
+const servicesData = [
+  { en:'Branding and visual identity', ar:'الهوية البصرية والعلامة التجارية', den:'Logos, colour, type and full brand guidelines that hold up everywhere.', dar:'لوجوهات وألوان وخطوط ودليل هوية كامل يشتغل في كل مكان.' },
+  { en:'Real-estate campaigns', ar:'حملات عقارية', den:'Launch campaigns, bilingual statics, carousels and brochures for developers and brokers.', dar:'حملات إطلاق وتصاميم بالعربي والإنجليزي وكاروسيل وبروشورات للمطورين والوسطاء.' },
+  { en:'AI video and motion', ar:'فيديو بالذكاء الاصطناعي وموشن', den:'AI property films, reels, podcast edits and motion graphics, from script to final cut.', dar:'أفلام عقارية بالذكاء الاصطناعي وريلز ومونتاج بودكاست وموشن، من السكريبت للنسخة النهائية.' },
+  { en:'Social media design', ar:'تصميم سوشيال ميديا', den:'Content systems and templates that keep a brand consistent and get engagement.', dar:'أنظمة محتوى وقوالب بتخلي البراند ثابت وبتجيب تفاعل.' },
+  { en:'Content and paid ads', ar:'المحتوى والإعلانات الممولة', den:'Content plans, scripts and paid campaigns built around business goals.', dar:'خطط محتوى وسكريبتات وحملات ممولة مبنية على أهداف البيزنس.' },
+  { en:'AI-powered websites', ar:'مواقع بالذكاء الاصطناعي', den:'Fast, modern sites built with the latest AI tools.', dar:'مواقع سريعة وحديثة معمولة بأحدث أدوات الذكاء الاصطناعي.' }
+];
+const catLabels = { all:['All','الكل'], realestate:['Real estate','عقارات'], identity:['Identity','هويات'], social:['Social','سوشيال'], video:['Video','فيديو'], print:['Print','مطبوعات'] };
+const solidLogos = ['p20.png','p21.png','p22.png','p23.png'];
+const clientNames = ['Binghatti','Aldar','Nakheel','Samana','Al-Noor','MTS','Nubaro','Digital Lab','Sakan','4Front Realty','Hamza Store','Velora','Be Pro','Makka Center'];
 
-        // DOM Elements
-        const themeToggle = document.getElementById('themeToggle');
-        const langToggle = document.getElementById('langToggle');
-        const langToggleMobile = document.getElementById('langToggleMobile');
-        const menuBtn = document.getElementById('menuBtn');
-        const closeMenu = document.getElementById('closeMenu');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const portfolioGrid = document.getElementById('portfolioGrid');
-        const categoryFilter = document.getElementById('categoryFilter');
-        const timeline = document.getElementById('timeline');
-        const skillsContainer = document.getElementById('skillsContainer');
-        const partnersGrid = document.getElementById('partnersGrid');
-        const testimonialsGrid = document.getElementById('testimonialsGrid');
-        const contactForm = document.getElementById('contactForm');
+let lang = 'en', filter = 'all', view = 'list', showAll = false;
+const L = (en, ar) => lang === 'ar' ? ar : en;
+const cats = it => it.categories || [it.category];
+const thumb = it => it.image || it.poster || '';
+const $ = id => document.getElementById(id);
 
-        // Render Functions
-        function renderPortfolio(filter = 'all') {
-            const filtered = filter === 'all' 
-                ? portfolioData 
-                : portfolioData.filter(item => {
-                    if (item.categories) {
-                        return item.categories.includes(filter);
-                    }
-                    return item.category === filter;
-                });
+function renderFilters(){
+  const keys = ['all','realestate','identity','social','video','print'];
+  $('filters').innerHTML = keys.map(k => {
+    const n = k === 'all' ? portfolioData.length : portfolioData.filter(i => cats(i).includes(k)).length;
+    return `<button class="chip${k===filter?' on':''}" data-f="${k}">${L(...catLabels[k])}<sup>${n}</sup></button>`;
+  }).join('') + `<div class="views"><button data-v="list" class="${view==='list'?'on':''}" aria-label="List view">☰</button><button data-v="grid" class="${view==='grid'?'on':''}" aria-label="Grid view">▦</button></div>`;
+}
+function items(){
+  const f = filter === 'all' ? portfolioData : portfolioData.filter(i => cats(i).includes(filter));
+  return f;
+}
+function renderWork(){
+  const all = items(), total = all.length;
+  const list = showAll || filter !== 'all' ? all : all.slice(0, 18);
+  const pad = n => String(n).padStart(3,'0');
+  $('rows').innerHTML = list.map((it, i) => `
+    <a class="row" href="${it.link || '#'}" target="_blank" rel="noopener" data-img="${thumb(it)}">
+      <span class="n mono">${pad(total - i)}</span>
+      <img class="th" src="${thumb(it)}" alt="" loading="lazy">
+      <span class="t">${it.title}${it.video ? '<span class="vid-badge">▶ VID</span>' : ''}</span>
+      <span class="s">${it[lang+'_subtitle'] || it.subtitle}</span>
+      <span class="k mono">${cats(it).map(c => catLabels[c] ? L(...catLabels[c]) : c).join(' / ')}</span>
+      <span class="go">${lang==='ar'?'↖':'↗'}</span>
+    </a>`).join('') + (list.length < total ? `<div class="more"><button class="btn" id="showAll">${L('Show all','اعرض الكل')} (${total}) ↓</button></div>` : '');
+  $('grid').innerHTML = list.map(it => `
+    <a class="card" href="${it.link || '#'}" target="_blank" rel="noopener">
+      <div class="im"><img src="${thumb(it)}" alt="${it.title}" loading="lazy"></div>
+      <div class="cap"><b>${it.title}</b><span class="mono mute">${it.video?'▶ ':''}${L(...(catLabels[cats(it)[0]]||['','']))}</span></div>
+    </a>`).join('');
+  $('list').classList.toggle('off', view !== 'list');
+  $('grid').classList.toggle('on', view === 'grid');
+  const sa = $('showAll'); if (sa) sa.onclick = () => { showAll = true; renderWork(); };
+}
+function renderServices(){
+  $('svcs').innerHTML = servicesData.map((s,i) => `
+    <div class="svc rv"><span class="n mono">S/${String(i+1).padStart(2,'0')}</span><h3>${L(s.en,s.ar)}</h3><p>${L(s.den,s.dar)}</p></div>`).join('');
+}
+function renderXP(){
+  $('xps').innerHTML = experienceData.map((x,i) => `
+    <div class="xp rv${i<2?' now':''}"><span class="p mono">${L(x.en_period,x.ar_period)}</span>
+      <div><h4>${L(x.en_title,x.ar_title)}</h4>${(L(x.en_desc,x.ar_desc))?`<p class="d">${L(x.en_desc,x.ar_desc)}</p>`:''}</div>
+      <span class="c">${L(x.en_company,x.ar_company)}</span></div>`).join('');
+  $('kit').innerHTML = skillsData.map(s => {
+    const f = Math.round(s.level/10);
+    return `<div class="sk"><span>${s.name}</span><span class="bars">${Array.from({length:10},(_,j)=>`<i class="${j<f?'f':''}"></i>`).join('')}</span></div>`;
+  }).join('');
+}
+function renderLogos(){
+  $('logos').innerHTML = partnersData.map(p => `<div class="logo${solidLogos.includes(p)?' solid':''}"><img src="logos-${p}" alt="Client logo" loading="lazy"></div>`).join('');
+}
+function renderMarquee(){
+  const s = clientNames.map(n => `<span>${n}</span><span>✦</span>`).join('');
+  $('marq').innerHTML = s + s;
+}
+function renderAll(){ renderFilters(); renderWork(); renderServices(); renderXP(); observe(); }
 
-            portfolioGrid.innerHTML = filtered.map((item) => `
-        <a href="${item.link || '#'}" target="_blank" rel="noopener noreferrer" class="portfolio-item group" data-category="${item.category}">
-          <div class="absolute inset-0">
-            ${item.video ? `<video data-src="${item.video}" poster="${item.poster || ''}" class="lazy-video w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" muted loop playsinline preload="none"></video>` : item.image ? `<img src="${item.image}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="${item.title}" loading="lazy">` : `
-              <div class="absolute inset-0 flex items-center justify-center text-[var(--fg-muted)] text-sm">
-                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <path d="M21 15l-5-5L5 21"/>
-                </svg>
-              </div>
-            `}
-          </div>
-          <div class="portfolio-info">
-            <h3 class="font-display text-xl mb-1 text-center px-4">${item.title}</h3>
-            <p class="text-sm opacity-70">${item[`${currentLang}_subtitle`] || item.subtitle}</p>
-          </div>
-        </a>
-      `).join('');
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.getAttribute('data-' + l); });
+  try { localStorage.setItem('lang', l); } catch(e) {}
+  renderAll();
+}
 
-            // Initialize lazy-loading observer for videos
-            if ('IntersectionObserver' in window) {
-                const videoObserver = new IntersectionObserver((entries, observer) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            const video = entry.target;
-                            video.src = video.dataset.src;
-                            video.load();
-                            video.play().catch(e => console.log('Autoplay prevented:', e));
-                            video.classList.remove('lazy-video');
-                            observer.unobserve(video);
-                        }
-                    });
-                }, { rootMargin: "200px" });
+// clocks
+function tick(){
+  const f = tz => new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date());
+  $('tCai').textContent = f('Africa/Cairo'); $('tRiy').textContent = f('Asia/Riyadh'); $('tDxb').textContent = f('Asia/Dubai');
+}
 
-                document.querySelectorAll('video.lazy-video').forEach(vid => videoObserver.observe(vid));
-            } else {
-                // Fallback
-                document.querySelectorAll('video.lazy-video').forEach(vid => {
-                    vid.src = vid.dataset.src;
-                    vid.load();
-                    vid.play().catch(e => console.log('Autoplay prevented:', e));
-                });
-            }
-        }
+// hover peek
+const peek = $('peek'), peekImg = peek.querySelector('img');
+let px = 0, py = 0, cx = 0, cy = 0;
+document.addEventListener('mousemove', e => { px = e.clientX; py = e.clientY; });
+(function loop(){ cx += (px-cx)*.18; cy += (py-cy)*.18; peek.style.left = (cx + (lang==='ar'?-180:180)) + 'px'; peek.style.top = cy + 'px'; requestAnimationFrame(loop); })();
+$('rows').addEventListener('mouseover', e => { const r = e.target.closest('.row'); if (!r || !r.dataset.img) return; peekImg.src = r.dataset.img; peek.classList.add('on'); });
+$('rows').addEventListener('mouseleave', () => peek.classList.remove('on'));
 
-        function renderTimeline() {
-            timeline.innerHTML = experienceData.map(item => `
-        <div class="timeline-item">
-          <h3 class="font-display text-xl mb-1" data-en="${item.en_title}" data-ar="${item.ar_title}">${currentLang === 'en' ? item.en_title : item.ar_title}</h3>
-          <p class="text-[var(--fg-muted)] font-medium text-sm mb-2" data-en="${item.en_company}" data-ar="${item.ar_company}">${currentLang === 'en' ? item.en_company : item.ar_company}</p>
-          <span class="text-xs tracking-widest uppercase text-[var(--fg-muted)] block mb-3" data-en="${item.en_period}" data-ar="${item.ar_period}">${currentLang === 'en' ? item.en_period : item.ar_period}</span>
-        </div>
-      `).join('');
-        }
+// filters / views
+$('filters').addEventListener('click', e => {
+  const c = e.target.closest('[data-f]'), v = e.target.closest('[data-v]');
+  if (c) { filter = c.dataset.f; showAll = false; }
+  if (v) { view = v.dataset.v; }
+  if (c || v) { renderFilters(); renderWork(); }
+});
 
-        function renderSkills() {
-            skillsContainer.innerHTML = skillsData.map(skill => `
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-sm">${skill.name}</span>
-            <span class="text-sm text-[var(--fg-muted)]">${skill.level}%</span>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-progress" style="--progress: ${skill.level}%"></div>
-          </div>
-        </div>
-      `).join('');
-        }
+// reveal + counters
+let io;
+function observe(){
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.rv').forEach(e => e.classList.add('in')); return; }
+  io = io || new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.rv:not(.in)').forEach(e => io.observe(e));
+}
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min(1,(t-t0)/1400); el.textContent = Math.round(to*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
 
-        function renderPartners() {
-            partnersGrid.innerHTML = partnersData.map((partner) => `
-        <div class="partner-logo">
-          <img src="logos-${partner}" alt="Success Partner" class="max-h-12 w-auto grayscale hover:grayscale-0 transition-all duration-300 pointer-events-none">
-        </div>
-      `).join('');
-        }
+// menu
+const sheet = $('sheet'), burger = $('burger');
+burger.addEventListener('click', () => { const o = sheet.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { sheet.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = ''; }));
+$('langBtn').onclick = () => setLang(lang === 'en' ? 'ar' : 'en');
+$('langBtn2').onclick = () => { setLang(lang === 'en' ? 'ar' : 'en'); sheet.classList.remove('open'); document.body.style.overflow = ''; };
 
-        function renderTestimonials() {
-            testimonialsGrid.innerHTML = testimonialsData.map((item) => `
-        <div class="bg-[var(--card)] border border-[var(--border)] p-8">
-          <svg class="w-8 h-8 mb-4 text-[var(--fg-muted)]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-          </svg>
-          <p class="text-[var(--fg-muted)] mb-6 leading-relaxed">"${item.text}"</p>
-          <div>
-            <p class="font-medium">${item.name}</p>
-            <p class="text-sm text-[var(--fg-muted)]">${item.role}</p>
-          </div>
-        </div>
-      `).join('');
-        }
+// form
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, st = $('fstat'), b = f.querySelector('button');
+  b.disabled = true; st.textContent = L('Sending…','جاري الإرسال…'); st.style.color = '';
+  try {
+    const r = await fetch(f.action, { method:'POST', body:new FormData(f), headers:{ Accept:'application/json' } });
+    if (!r.ok) throw 0;
+    f.reset(); st.textContent = L('Message sent. I’ll get back to you soon.','وصلت رسالتك. هرد عليك قريب.'); st.style.color = 'var(--acc)';
+  } catch(err) {
+    st.textContent = L('Couldn’t send. Try WhatsApp instead.','الرسالة ما اتبعتتش. جرّب واتساب.'); st.style.color = '#ff6b6b';
+  } finally { b.disabled = false; }
+});
 
-        // Theme Toggle
-        function toggleTheme() {
-            isDark = !isDark;
-            document.documentElement.classList.toggle('dark', isDark);
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        }
-
-        // Language Toggle
-        function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'ar' : 'en';
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.documentElement.lang = currentLang;
-
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute(`data-${currentLang}`);
-            });
-
-            document.querySelectorAll('[data-en-placeholder]').forEach(el => {
-                el.placeholder = el.getAttribute(`data-${currentLang}-placeholder`);
-            });
-
-            const activeFilter = document.querySelector('.category-btn.active')?.dataset.category || 'all';
-            renderPortfolio(activeFilter);
-
-            localStorage.setItem('lang', currentLang);
-        }
-
-        // Mobile Menu
-        function openMenu() {
-            mobileMenu.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMenuFn() {
-            mobileMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Category Filter
-        function handleCategoryClick(e) {
-            if (e.target.classList.contains('category-btn')) {
-                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                renderPortfolio(e.target.dataset.category);
-            }
-        }
-
-        // Form Submit
-        async function handleFormSubmit(e) {
-            e.preventDefault();
-            const form = e.target;
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-
-            // Show loading state
-            submitBtn.disabled = true;
-            submitBtn.textContent = currentLang === 'en' ? 'Sending...' : 'جاري الإرسال...';
-
-            const formData = new FormData(form);
-
-            try {
-                const response = await fetch(form.action, {
-                    method: form.method,
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    alert(currentLang === 'en' ? 'Thank you! Your message has been sent to my Gmail.' : 'شكراً لك! تم إرسال رسالتك إلى بريدي الإلكتروني بنجاح.');
-                    form.reset();
-                } else {
-                    const data = await response.json();
-                    if (data.errors) {
-                        alert(data.errors.map(error => error.message).join(", "));
-                    } else {
-                        alert(currentLang === 'en' ? 'Oops! There was a problem submitting your form.' : 'عذراً! حدثت مشكلة أثناء إرسال النموذج.');
-                    }
-                }
-            } catch (error) {
-                alert(currentLang === 'en' ? 'Oops! There was a problem submitting your form.' : 'عذراً! حدثت مشكلة أثناء إرسال النموذج.');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalText;
-            }
-        }
-
-        // Event Listeners
-        themeToggle.addEventListener('click', toggleTheme);
-        langToggle.addEventListener('click', toggleLanguage);
-        langToggleMobile.addEventListener('click', () => {
-            toggleLanguage();
-            closeMenuFn();
-        });
-        menuBtn.addEventListener('click', openMenu);
-        closeMenu.addEventListener('click', closeMenuFn);
-        categoryFilter.addEventListener('click', handleCategoryClick);
-        contactForm.addEventListener('submit', handleFormSubmit);
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', closeMenuFn);
-        });
-
-        // Initialize
-        function init() {
-            // Check saved theme
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                isDark = true;
-                document.documentElement.classList.add('dark');
-            }
-
-            // Check saved language
-            const savedLang = localStorage.getItem('lang');
-            if (savedLang === 'ar') {
-                toggleLanguage();
-            }
-
-            // Render all sections
-            renderPortfolio();
-            renderTimeline();
-            renderSkills();
-            renderPartners();
-            renderTestimonials();
-        }
-
-        init();
-    </script>
+$('yr').textContent = new Date().getFullYear();
+renderMarquee(); renderLogos(); tick(); setInterval(tick, 20000);
+let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch(e) {}
+setLang(saved);
+countUp();
+</script>
 </body>
-
 </html>
