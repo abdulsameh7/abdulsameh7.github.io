@@ -7,7 +7,7 @@
 <meta name="description" content="Abdelrahman Sameh, Creative Director helping brands and companies build strong advertising campaigns. Leads creative teams across Egypt, KSA and the UAE.">
 <meta property="og:title" content="Abdelrahman Sameh | Creative Director">
 <meta property="og:description" content="Advertising campaigns, creative direction and team leadership. Egypt, KSA, UAE.">
-<meta property="og:image" content="hero-portrait.webp">
+<meta property="og:image" content="hero-portrait-v2.jpg">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   --bg:#0a0a0a;--bg2:#111;--fg:#ededed;--mute:#8a8a8a;--dim:#555;--line:#222;--line2:#2e2e2e;
   --acc:#d4ff3a;--acc-ink:#0a0a0a;
   --sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
-  --pad:clamp(16px,4vw,48px);
+  --pad:clamp(24px,7vw,128px);
 }
 html[lang=ar]{--sans:'IBM Plex Sans Arabic','Space Grotesk',sans-serif;--mono:'IBM Plex Sans Arabic','JetBrains Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--acc);color:var(--acc-ink)}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 html[lang=ar] .mono{letter-spacing:0;font-size:13px}
-.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.wrap{padding:0 var(--pad);max-width:1680px;margin:0 auto}
 .acc{color:var(--acc)}
 .mute{color:var(--mute)}
 
@@ -90,7 +90,7 @@ html[lang=ar] .btn{letter-spacing:0;font-size:14px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* sections */
-.sec{padding:120px 0 0}
+.sec{padding-top:120px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:0;flex-wrap:wrap}
 .h2{font-size:clamp(38px,6vw,96px);line-height:.95;letter-spacing:-.04em;font-weight:500}
 html[lang=ar] .h2{letter-spacing:0;line-height:1.15}
@@ -142,6 +142,10 @@ html[lang=ar] .svc h3{letter-spacing:0}
 .svc p{color:var(--mute)}
 
 /* about */
+.ab-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.ab-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--line)}
+.ab-photos figcaption{margin-top:10px;color:var(--mute);font-size:12px}
+@media(max-width:760px){.ab-photos{grid-template-columns:1fr 1fr}.ab-photos figure:last-child{display:none}}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding-top:48px}
 .about .big{font-size:clamp(22px,2.3vw,34px);line-height:1.3;letter-spacing:-.02em}
 html[lang=ar] .about .big{letter-spacing:0;line-height:1.6}
@@ -176,7 +180,7 @@ html[lang=ar] .about .big{letter-spacing:0;line-height:1.6}
 .chan a:hover{background:var(--acc);color:var(--acc-ink)}
 
 /* contact */
-.contact{padding:140px 0 60px}
+.contact{padding-top:140px;padding-bottom:60px}
 .cta-big{font-size:clamp(56px,12vw,200px);line-height:.86;letter-spacing:-.05em;font-weight:500}
 html[lang=ar] .cta-big{letter-spacing:0;line-height:1.1}
 .cta-big a{transition:color .2s}
@@ -278,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
         <span class="ln"><span><em data-en="sells." data-ar="بيبيع.">sells.</em></span></span>
       </h1>
       <figure class="fig">
-        <img src="hero-portrait.webp" alt="Abdelrahman Sameh" width="300" height="375">
+        <img src="hero-portrait-v2.jpg" alt="Abdelrahman Sameh" width="300" height="375">
         <figcaption class="mono"><span>Fig.01</span><span>Abdelrahman Sameh</span></figcaption>
       </figure>
     </div>
@@ -341,6 +345,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
          data-ar="بصوّر وبمنتج وبكتب السكريبت بنفسي، فكل فيديو معمول عشان يتشاف للآخر ويبيع. في نوبارو، كل فكرة وسكريبت وتصوير وإخراج ومونتاج في الفيديوهات السينمائية كان شغلي، من أول سطر على الورق لحد النسخة النهائية. وفي الوقت اللي غيري بيتبع التريند، أنا بستخدم أحدث أدوات الذكاء الاصطناعي عشان أدي عملائي ميزة. وبعيد عن شغل العملاء، بقدّم قناة يوتيوب بتشرح مواضيع زي لغة الجسد بالرسوم المتحركة على السبورة البيضاء.">I shoot, edit and write the scripts myself, so every video is built to be watched to the end and to sell. At Nubaro, every idea, script, shoot, direction and edit behind the cinematic videos was mine, from the first line on paper to the final cut. While others follow trends, I'm already using the newest AI tools to give clients an edge. Outside client work, I run a YouTube channel that explains topics like body language through whiteboard animation.</p>
     </div>
   </div>
+  <div class="ab-photos">
+    <figure><img src="work-about-onset.jpg" alt="Abdelrahman Sameh directing a video shoot" loading="lazy"><figcaption class="mono" data-en="On set · Directing" data-ar="في اللوكيشن · إخراج">On set · Directing</figcaption></figure>
+    <figure><img src="work-about-meeting.jpg" alt="Abdelrahman Sameh presenting to clients" loading="lazy"><figcaption class="mono" data-en="Client meeting · Strategy" data-ar="ميتنج عميل · استراتيجية">Client meeting · Strategy</figcaption></figure>
+    <figure><img src="work-about-desk.jpg" alt="Abdelrahman Sameh at his design desk" loading="lazy"><figcaption class="mono" data-en="Studio · Design" data-ar="الاستوديو · تصميم">Studio · Design</figcaption></figure>
+  </div>
 </section>
 
 <section class="sec wrap" id="experience">
@@ -398,45 +407,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
 
 <script>
         const portfolioData = [
+            { id: 200, categories: ['realestate', 'social', 'video'], title: 'Aldar Dubai', subtitle: 'Motion & Launch Campaign', en_subtitle: 'Motion & Launch Campaign', ar_subtitle: 'موشن وحملة إطلاق', image: 'work-4fr-aldar-dubai.jpg', link: 'https://www.behance.net/gallery/259371705' },
             { id: 101, categories: ['realestate', 'social', 'video'], title: 'Binghatti Collection', subtitle: 'Social Media & Reels', en_subtitle: 'Social Media & Reels', ar_subtitle: 'سوشيال ميديا وريلز', image: 'work-4fr-binghatti-collection.jpg', link: 'https://www.behance.net/gallery/259361313' },
             { id: 102, categories: ['realestate', 'social', 'video'], title: 'Aldar Athlon', subtitle: 'Launch Campaign', en_subtitle: 'Launch Campaign', ar_subtitle: 'حملة إطلاق', image: 'work-4fr-aldar-athlon.jpg', link: 'https://www.behance.net/gallery/259362373' },
-            { id: 112, categories: ['realestate', 'video'], title: 'The Story Of Home', subtitle: 'AI Brand Film', en_subtitle: 'AI Brand Film', ar_subtitle: 'فيلم علامة تجارية بالذكاء الاصطناعي', image: 'work-4fr-the-story-of-home.jpg', link: 'https://www.behance.net/gallery/259367735' },
-            { id: 113, categories: ['realestate', 'video'], title: 'AI Property Reels', subtitle: 'AI Real Estate Video', en_subtitle: 'AI Real Estate Video', ar_subtitle: 'فيديوهات عقارية بالذكاء الاصطناعي', image: 'work-4fr-ai-property-reels.jpg', link: 'https://www.behance.net/gallery/259367115' },
-            { id: 103, categories: ['realestate', 'video'], title: 'The Untold Cues', subtitle: 'Podcast Trailers & Clips', en_subtitle: 'Podcast Trailers & Clips', ar_subtitle: 'تريلرات ومقاطع بودكاست', image: 'work-4fr-the-untold-cues-podcast.jpg', link: 'https://www.behance.net/gallery/259365829' },
             { id: 104, categories: ['realestate', 'social', 'video'], title: 'Samana', subtitle: 'Campaign & Reels', en_subtitle: 'Campaign & Reels', ar_subtitle: 'حملة وريلز', image: 'work-4fr-samana.jpg', link: 'https://www.behance.net/gallery/259363399' },
             { id: 105, categories: ['realestate', 'social'], title: 'Nakheel Palm Springs', subtitle: 'Villa Launch Campaign', en_subtitle: 'Villa Launch Campaign', ar_subtitle: 'حملة إطلاق فلل', image: 'work-4fr-palm-springs-jebel-ali.jpg', link: 'https://www.behance.net/gallery/259362729' },
             { id: 106, categories: ['realestate', 'social'], title: 'Aram Tower', subtitle: 'Social Media Campaign', en_subtitle: 'Social Media Campaign', ar_subtitle: 'حملة سوشيال ميديا', image: 'work-4fr-aram-tower.jpg', link: 'https://www.behance.net/gallery/259362865' },
             { id: 107, categories: ['realestate', 'social'], title: 'Marsa Al Saadiyat Talay', subtitle: 'Social Media Campaign', en_subtitle: 'Social Media Campaign', ar_subtitle: 'حملة سوشيال ميديا', image: 'work-4fr-marsa-al-saadiyat-talay.jpg', link: 'https://www.behance.net/gallery/259362965' },
             { id: 108, categories: ['realestate', 'print'], title: 'The 50 Majan', subtitle: 'Brochure Design', en_subtitle: 'Brochure Design', ar_subtitle: 'تصميم بروشور', image: 'work-4fr-the-50-majan-brochure.jpg', link: 'https://www.behance.net/gallery/259363093' },
             { id: 109, categories: ['realestate', 'social', 'video'], title: '4FR Agents', subtitle: 'Agent Campaign', en_subtitle: 'Agent Campaign', ar_subtitle: 'حملة الوكلاء', image: 'work-4fr-agents-campaign.jpg', link: 'https://www.behance.net/gallery/259363807' },
+            { id: 201, categories: ['realestate', 'social'], title: '4FR Interactive Carousels', subtitle: 'Carousels & Statics', en_subtitle: 'Carousels & Statics', ar_subtitle: 'كاروسيل وتصاميم ثابتة', image: 'work-4fr-interactive-carousels.jpg', link: 'https://www.behance.net/gallery/259370761' },
             { id: 110, categories: ['realestate', 'social'], title: 'Instagram Carousels', subtitle: 'Real Estate Carousels', en_subtitle: 'Real Estate Carousels', ar_subtitle: 'كاروسيل عقاري', image: 'work-4fr-instagram-carousels.jpg', link: 'https://www.behance.net/gallery/259364657' },
             { id: 111, categories: ['realestate', 'social'], title: '4Front Social Media', subtitle: 'Posts & Stories', en_subtitle: 'Posts & Stories', ar_subtitle: 'بوستات وستوريز', image: 'work-4fr-social-media-design.jpg', link: 'https://www.behance.net/gallery/259364773' },
+            { id: 112, categories: ['realestate', 'video'], title: 'The Story Of Home', subtitle: 'AI Brand Film', en_subtitle: 'AI Brand Film', ar_subtitle: 'فيلم علامة تجارية بالذكاء الاصطناعي', image: 'work-4fr-the-story-of-home.jpg', link: 'https://www.behance.net/gallery/259367735' },
+            { id: 113, categories: ['realestate', 'video'], title: 'AI Property Reels', subtitle: 'AI Real Estate Video', en_subtitle: 'AI Real Estate Video', ar_subtitle: 'فيديوهات عقارية بالذكاء الاصطناعي', image: 'work-4fr-ai-property-reels.jpg', link: 'https://www.behance.net/gallery/259367115' },
+            { id: 103, categories: ['realestate', 'video'], title: 'The Untold Cues', subtitle: 'Podcast Trailers & Clips', en_subtitle: 'Podcast Trailers & Clips', ar_subtitle: 'تريلرات ومقاطع بودكاست', image: 'work-4fr-the-untold-cues-podcast.jpg', link: 'https://www.behance.net/gallery/259365829' },
             { id: 300, categories: ['camera', 'video', 'realestate'], title: 'On Camera', subtitle: 'Presenter & Talking-Head Reels', en_subtitle: 'Presenter & Talking-Head Reels', ar_subtitle: 'تقديم قدّام الكاميرا وريلز', image: 'work-on-camera.jpg', link: 'https://www.behance.net/gallery/259380979' },
-            { id: 301, categories: ['identity'], title: 'Nubaro Logo System', subtitle: 'One Logo, Three Brands', en_subtitle: 'One Logo, Three Brands', ar_subtitle: 'لوجو واحد لتلات براندات', image: 'work-nubaro-logo-system.jpg', link: 'https://www.behance.net/gallery/259380399' },
-            { id: 200, categories: ['realestate', 'social', 'video'], title: 'Aldar Dubai', subtitle: 'Motion & Launch Campaign', en_subtitle: 'Motion & Launch Campaign', ar_subtitle: 'موشن وحملة إطلاق', image: 'work-4fr-aldar-dubai.jpg', link: 'https://www.behance.net/gallery/259371705' },
-            { id: 201, categories: ['realestate', 'social'], title: '4FR Interactive Carousels', subtitle: 'Carousels & Statics', en_subtitle: 'Carousels & Statics', ar_subtitle: 'كاروسيل وتصاميم ثابتة', image: 'work-4fr-interactive-carousels.jpg', link: 'https://www.behance.net/gallery/259370761' },
-            { id: 302, categories: ['social'], title: 'Nubaro December', subtitle: 'Agency Content System', en_subtitle: 'Agency Content System', ar_subtitle: 'نظام محتوى شهر كامل لوكالة تسويق', image: 'work-nubaro-december.jpg', link: 'https://www.behance.net/gallery/259383145' },
-            { id: 202, categories: ['social', 'video'], title: 'Nubaro Marketing', subtitle: 'Agency Social Media', en_subtitle: 'Agency Social Media', ar_subtitle: 'سوشيال ميديا لوكالة تسويق', image: 'work-nubaro-marketing.jpg', link: 'https://www.behance.net/gallery/259372183' },
-            { id: 203, categories: ['social', 'video'], title: 'Nubaro Motors', subtitle: 'Car Listings & Social', en_subtitle: 'Car Listings & Social', ar_subtitle: 'إعلانات سيارات وسوشيال', image: 'work-nubaro-motors.jpg', link: 'https://www.behance.net/gallery/259372517' },
-            { id: 204, categories: ['identity'], title: 'Nubaro Website', subtitle: 'Art Direction & AI Imagery', en_subtitle: 'Art Direction & AI Imagery', ar_subtitle: 'إخراج فني وصور بالذكاء الاصطناعي', image: 'work-nubaro-website.jpg', link: 'https://www.behance.net/gallery/259374879' },
             { id: 205, categories: ['realestate', 'video'], title: 'Sakan', subtitle: 'Real Estate Agent Reels', en_subtitle: 'Real Estate Agent Reels', ar_subtitle: 'ريلز وكلاء عقاريين', image: 'work-sakan-reels.jpg', link: 'https://www.behance.net/gallery/259379793' },
             { id: 206, categories: ['realestate', 'social'], title: 'Al Noor 2026', subtitle: 'Social Media Design', en_subtitle: 'Social Media Design', ar_subtitle: 'تصميم سوشيال ميديا', image: 'work-alnoor-social-2026.jpg', link: 'https://www.behance.net/gallery/259370307' },
             { id: 207, categories: ['realestate', 'video'], title: 'Al Noor Construction', subtitle: 'Reels & AI Film', en_subtitle: 'Reels & AI Film', ar_subtitle: 'ريلز وفيلم بالذكاء الاصطناعي', image: 'work-alnoor-construction.jpg', link: 'https://www.behance.net/gallery/259374691' },
             { id: 208, categories: ['realestate', 'video'], title: 'Al Noor Hamada', subtitle: 'Animated Series & Commercial', en_subtitle: 'Animated Series & Commercial', ar_subtitle: 'مسلسل أنيميشن وإعلان', image: 'work-alnoor-hamada.jpg', link: 'https://www.behance.net/gallery/259373881' },
-            { id: 209, categories: ['social', 'video'], title: 'MTS', subtitle: 'Maintenance & Fit-Out Content', en_subtitle: 'Maintenance & Fit-Out Content', ar_subtitle: 'محتوى صيانة وتشطيبات', image: 'work-mts.jpg', link: 'https://www.behance.net/gallery/259370661' },
+            { id: 302, categories: ['social'], title: 'Nubaro December', subtitle: 'Agency Content System', en_subtitle: 'Agency Content System', ar_subtitle: 'نظام محتوى شهر كامل لوكالة تسويق', image: 'work-nubaro-december.jpg', link: 'https://www.behance.net/gallery/259383145' },
+            { id: 202, categories: ['social', 'video'], title: 'Nubaro Marketing', subtitle: 'Agency Social Media', en_subtitle: 'Agency Social Media', ar_subtitle: 'سوشيال ميديا لوكالة تسويق', image: 'work-nubaro-marketing.jpg', link: 'https://www.behance.net/gallery/259372183' },
+            { id: 203, categories: ['social', 'video'], title: 'Nubaro Motors', subtitle: 'Car Listings & Social', en_subtitle: 'Car Listings & Social', ar_subtitle: 'إعلانات سيارات وسوشيال', image: 'work-nubaro-motors.jpg', link: 'https://www.behance.net/gallery/259372517' },
+            { id: 204, categories: ['identity'], title: 'Nubaro Website', subtitle: 'Art Direction & AI Imagery', en_subtitle: 'Art Direction & AI Imagery', ar_subtitle: 'إخراج فني وصور بالذكاء الاصطناعي', image: 'work-nubaro-website.jpg', link: 'https://www.behance.net/gallery/259374879' },
+            { id: 301, categories: ['identity'], title: 'Nubaro Logo System', subtitle: 'One Logo, Three Brands', en_subtitle: 'One Logo, Three Brands', ar_subtitle: 'لوجو واحد لتلات براندات', image: 'work-nubaro-logo-system.jpg', link: 'https://www.behance.net/gallery/259380399' },
             { id: 210, categories: ['video'], title: 'Al Amir Al Saudi', subtitle: 'Reels & AI Ad Films', en_subtitle: 'Reels & AI Ad Films', ar_subtitle: 'ريلز وإعلانات بالذكاء الاصطناعي', image: 'work-alamir-reels.jpg', link: 'https://www.behance.net/gallery/259378889' },
             { id: 211, categories: ['social'], title: 'Al Amir Summer 26', subtitle: 'Social & AI Shoot', en_subtitle: 'Social & AI Shoot', ar_subtitle: 'سوشيال وتصوير بالذكاء الاصطناعي', image: 'work-alamir-summer26.jpg', link: 'https://www.behance.net/gallery/259375019' },
             { id: 212, categories: ['video', 'social'], title: 'MOXI', subtitle: 'AI Virtual Influencer', en_subtitle: 'AI Virtual Influencer', ar_subtitle: 'مؤثرة افتراضية بالذكاء الاصطناعي', image: 'work-moxi.jpg', link: 'https://www.behance.net/gallery/259375403' },
             { id: 213, categories: ['video'], title: 'Al Harakat', subtitle: 'AI Animated Lesson', en_subtitle: 'AI Animated Lesson', ar_subtitle: 'درس أنيميشن بالذكاء الاصطناعي', image: 'work-alharakat.jpg', link: 'https://www.behance.net/gallery/259375889' },
             { id: 214, categories: ['video'], title: 'Al Rahma Academy', subtitle: 'Graduation & Story Films', en_subtitle: 'Graduation & Story Films', ar_subtitle: 'أفلام تخرج وقصص', image: 'work-alrahma.jpg', link: 'https://www.behance.net/gallery/259376571' },
             { id: 215, categories: ['social', 'video'], title: 'Digital Lab 2026', subtitle: 'AI Brand Film & Social', en_subtitle: 'AI Brand Film & Social', ar_subtitle: 'فيلم براند وسوشيال', image: 'work-digitallab-2026.jpg', link: 'https://www.behance.net/gallery/259377839' },
+            { id: 209, categories: ['social', 'video'], title: 'MTS', subtitle: 'Maintenance & Fit-Out Content', en_subtitle: 'Maintenance & Fit-Out Content', ar_subtitle: 'محتوى صيانة وتشطيبات', image: 'work-mts.jpg', link: 'https://www.behance.net/gallery/259370661' },
             { id: 216, categories: ['identity', 'video'], title: 'Media Power', subtitle: 'Brand Identity & AI Film', en_subtitle: 'Brand Identity & AI Film', ar_subtitle: 'هوية بصرية وفيلم بالذكاء الاصطناعي', image: 'work-mediapower.jpg', link: 'https://www.behance.net/gallery/259378091' },
             { id: 218, categories: ['identity'], title: 'Dukkan Saudi', subtitle: 'E-commerce Brand Identity', en_subtitle: 'E-commerce Brand Identity', ar_subtitle: 'هوية متجر إلكتروني', image: 'work-dukkan.jpg', link: 'https://www.behance.net/gallery/259376671' },
             { id: 219, categories: ['identity', 'print'], title: 'Hamza Store', subtitle: 'Sports Nutrition Identity', en_subtitle: 'Sports Nutrition Identity', ar_subtitle: 'هوية مكملات رياضية', image: 'work-hamza-store.jpg', link: 'https://www.behance.net/gallery/259376797' },
             { id: 220, categories: ['identity'], title: 'Mashareek', subtitle: 'Logo & Web App UI', en_subtitle: 'Logo & Web App UI', ar_subtitle: 'شعار وواجهة تطبيق ويب', image: 'work-mashareek.jpg', link: 'https://www.behance.net/gallery/259377189' },
-            { id: 221, categories: ['social'], title: 'KHA Perfumes', subtitle: 'Campaign Banners', en_subtitle: 'Campaign Banners', ar_subtitle: 'بانرات حملة عطور', image: 'work-kha-perfumes.jpg', link: 'https://www.behance.net/gallery/259376963' },
             { id: 222, categories: ['identity', 'print'], title: 'Omran', subtitle: 'Logo & Label Design', en_subtitle: 'Logo & Label Design', ar_subtitle: 'شعار وتصميم ملصقات', image: 'work-omran.jpg', link: 'https://www.behance.net/gallery/259377397' },
             { id: 223, categories: ['identity', 'print'], title: 'Rakhaa', subtitle: 'Product Labels & Logo', en_subtitle: 'Product Labels & Logo', ar_subtitle: 'ملصقات منتجات وشعار', image: 'work-rakhaa.jpg', link: 'https://www.behance.net/gallery/259377291' },
+            { id: 221, categories: ['social'], title: 'KHA Perfumes', subtitle: 'Campaign Banners', en_subtitle: 'Campaign Banners', ar_subtitle: 'بانرات حملة عطور', image: 'work-kha-perfumes.jpg', link: 'https://www.behance.net/gallery/259376963' },
+            { id: 18, categories: ['video', 'realestate'], title: 'Rising Tower', subtitle: 'AI Construction Film', en_subtitle: 'AI Construction Film', ar_subtitle: 'فيلم إنشاءات بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1f3A4I7_rTL4bEx6XiYc3zWgzD62-7o1K', link: 'https://drive.google.com/file/d/1f3A4I7_rTL4bEx6XiYc3zWgzD62-7o1K/view', poster: 'work-vid-18.jpg' },
+            { id: 19, categories: ['video', 'realestate'], title: 'Sketch to Tower', subtitle: 'AI Architecture Film', en_subtitle: 'AI Architecture Film', ar_subtitle: 'فيلم معماري بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1JpsGfKbXdOSKGkf3-gTDJJucu45zEZuF', link: 'https://drive.google.com/file/d/1JpsGfKbXdOSKGkf3-gTDJJucu45zEZuF/view', poster: 'work-vid-19.jpg' },
+            { id: 27, categories: ['video', 'realestate'], title: 'Hotel Units', subtitle: 'Mixed-Use Project Reel', en_subtitle: 'Mixed-Use Project Reel', ar_subtitle: 'ريل مشروع فندقي', video: 'https://drive.google.com/uc?id=1XULybllhm0kEQMUvGHkgsQ3xj_R19wkO', link: 'https://drive.google.com/file/d/1XULybllhm0kEQMUvGHkgsQ3xj_R19wkO/view', poster: 'work-vid-27.jpg' },
+            { id: 28, categories: ['video', 'realestate'], title: 'Hurghada Avenue', subtitle: 'Construction Progress', en_subtitle: 'Construction Progress', ar_subtitle: 'تقدّم أعمال الإنشاء', video: 'https://drive.google.com/uc?id=1wo-GBujh_dss5nTooA1CJQmnqsObMJ8Q', link: 'https://drive.google.com/file/d/1wo-GBujh_dss5nTooA1CJQmnqsObMJ8Q/view', poster: 'work-vid-28.jpg' },
+            { id: 29, categories: ['video'], title: 'Fruit Market', subtitle: 'AI Retail Film', en_subtitle: 'AI Retail Film', ar_subtitle: 'فيلم تجزئة بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1UxG3vpJILGvVfSLDRcmgqL14liVM8l3l', link: 'https://drive.google.com/file/d/1UxG3vpJILGvVfSLDRcmgqL14liVM8l3l/view', poster: 'work-vid-29.jpg' },
+            { id: 30, categories: ['video', 'realestate'], title: 'Payment Plan', subtitle: 'Motion Graphics', en_subtitle: 'Motion Graphics', ar_subtitle: 'موشن جرافيك لخطة السداد', video: 'https://drive.google.com/uc?id=1xiuxtSSYzXlnG1uzfQU5OaiWBRAA9ZDj', link: 'https://drive.google.com/file/d/1xiuxtSSYzXlnG1uzfQU5OaiWBRAA9ZDj/view', poster: 'work-vid-30.jpg' },
             { id: 1, category: 'identity', title: 'SoulSip Branding', subtitle: 'Logo & Visual Identity', en_subtitle: 'Logo & Visual Identity', ar_subtitle: 'شعار وهوية بصرية', image: 'ff49be237588661.69036d0925e91 (1).jpg', link: 'https://www.behance.net/gallery/237588661/SoulSip-Branding-Logo-Design-Visual-Identity' },
             { id: 2, category: 'identity', title: 'KAMF Identity', subtitle: 'Brand Design', en_subtitle: 'Brand Design', ar_subtitle: 'تصميم العلامة التجارية', image: '651223237413861.69006363abb94 (1).jpg', link: 'https://www.behance.net/gallery/237413861/Logo-Visual-Identity-Design-for-KAMF' },
             { id: 3, category: 'identity', title: 'CHI BOX', subtitle: 'Branding & Packaging', en_subtitle: 'Branding & Packaging', ar_subtitle: 'هوية وتغليف', image: 'a434b9237252467.68fcb997ecddd (1).jpg', link: 'https://www.behance.net/gallery/237252467/CHI-BOX-Brand-Identity-Packaging-Design' },
@@ -451,21 +466,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
             { id: 12, category: 'print', title: 'Tahina Packaging', subtitle: 'Branding & Packaging', en_subtitle: 'Branding & Packaging', ar_subtitle: 'تصميم تغليف طحينة', image: '222fe9227086313.683982286cddd.jpg', link: 'https://www.behance.net/gallery/227086313/Tahina-Product-Branding-Packaging-Al-Safa-Factory' },
             { id: 14, categories: ['identity', 'social', 'realestate'], title: 'Al-Noor Development', subtitle: 'Identity & Social Media', en_subtitle: 'Identity & Social Media', ar_subtitle: 'هوية وسوشيال ميديا', image: 'alnoor.jpg', link: 'https://www.behance.net/gallery/246410433/Al-Noor-Development-Identity-Social-Media-Designs' },
             { id: 15, category: 'social', title: 'Digital Lab Posts 2', subtitle: 'Social Media Design', en_subtitle: 'Social Media Design', ar_subtitle: 'تصميم سوشيال ميديا', image: 'digitallab2.jpg', link: 'https://www.behance.net/gallery/246406863/Social-Media-Posts-For-Digital-Lab' },
-            { id: 16, category: 'identity', title: 'Saudi Prince', subtitle: 'Brand Identity', en_subtitle: 'Brand Identity', ar_subtitle: 'هوية بصرية', image: 'saudi_prince_249012631.jpg', link: 'https://www.behance.net/gallery/249012631/-%28-%29' },
-            { id: 17, categories: ['video', 'realestate'], title: 'Hurghada Avenue', subtitle: 'AI Presenter Film', en_subtitle: 'AI Presenter Film', ar_subtitle: 'فيلم بمقدّم بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1wxJEMESYMPkp5CoMu7N_a3RvD6HFpjgL', link: 'https://drive.google.com/file/d/1wxJEMESYMPkp5CoMu7N_a3RvD6HFpjgL/view', poster: 'work-vid-17.jpg' },
-            { id: 18, categories: ['video', 'realestate'], title: 'Rising Tower', subtitle: 'AI Construction Film', en_subtitle: 'AI Construction Film', ar_subtitle: 'فيلم إنشاءات بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1f3A4I7_rTL4bEx6XiYc3zWgzD62-7o1K', link: 'https://drive.google.com/file/d/1f3A4I7_rTL4bEx6XiYc3zWgzD62-7o1K/view', poster: 'work-vid-18.jpg' },
-            { id: 19, categories: ['video', 'realestate'], title: 'Sketch to Tower', subtitle: 'AI Architecture Film', en_subtitle: 'AI Architecture Film', ar_subtitle: 'فيلم معماري بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1JpsGfKbXdOSKGkf3-gTDJJucu45zEZuF', link: 'https://drive.google.com/file/d/1JpsGfKbXdOSKGkf3-gTDJJucu45zEZuF/view', poster: 'work-vid-19.jpg' },
-            { id: 20, categories: ['camera', 'video', 'realestate'], title: 'Go See It First', subtitle: 'On Camera · Sakan', en_subtitle: 'On Camera · Sakan', ar_subtitle: 'قدّام الكاميرا · سكن', video: 'https://drive.google.com/uc?id=1ESyiHfHjsebzNKsofBCaSgArHa2xHDCF', link: 'https://drive.google.com/file/d/1ESyiHfHjsebzNKsofBCaSgArHa2xHDCF/view', poster: 'work-vid-20.jpg' },
-            { id: 21, categories: ['video', 'realestate'], title: 'We Are Hiring', subtitle: 'Sakan Recruitment Film', en_subtitle: 'Sakan Recruitment Film', ar_subtitle: 'فيلم توظيف لسكن', video: 'https://drive.google.com/uc?id=1mZOOLxy0RAArru5C5nCZO1QJXlkl28EY', link: 'https://drive.google.com/file/d/1mZOOLxy0RAArru5C5nCZO1QJXlkl28EY/view', poster: 'work-vid-21.jpg' },
-            { id: 22, categories: ['video', 'realestate'], title: 'Site Walk', subtitle: '6th of October Plot Tour', en_subtitle: '6th of October Plot Tour', ar_subtitle: 'جولة أرض في ٦ أكتوبر', video: 'https://drive.google.com/uc?id=1SExYffSpP-wGC3X3nUEoW7lhdQYGEmzK', link: 'https://drive.google.com/file/d/1SExYffSpP-wGC3X3nUEoW7lhdQYGEmzK/view', poster: 'work-vid-22.jpg' },
-            { id: 23, categories: ['video', 'realestate'], title: 'Agent Reel', subtitle: 'Sakan Project Reel', en_subtitle: 'Sakan Project Reel', ar_subtitle: 'ريل مشروع لسكن', video: 'https://drive.google.com/uc?id=1xPtSi6LMzWT4MnL67o0E1lOSOXP9gwMK', link: 'https://drive.google.com/file/d/1xPtSi6LMzWT4MnL67o0E1lOSOXP9gwMK/view', poster: 'work-vid-23.jpg' },
-            { id: 24, categories: ['video', 'realestate'], title: 'Delivery Date', subtitle: 'Sakan Project Reel', en_subtitle: 'Sakan Project Reel', ar_subtitle: 'ريل مشروع لسكن', video: 'https://drive.google.com/uc?id=1T_hYaKLUjHXXT_16Isr6ElZvQ3-2aZkj', link: 'https://drive.google.com/file/d/1T_hYaKLUjHXXT_16Isr6ElZvQ3-2aZkj/view', poster: 'work-vid-24.jpg' },
-            { id: 25, categories: ['video', 'realestate'], title: 'The Islands', subtitle: 'Egygab Project Reel', en_subtitle: 'Egygab Project Reel', ar_subtitle: 'ريل مشروع إيجيجاب', video: 'https://drive.google.com/uc?id=1Y_Qw27fmP1oZLa0p2z_jI0QEpwLqThl8', link: 'https://drive.google.com/file/d/1Y_Qw27fmP1oZLa0p2z_jI0QEpwLqThl8/view', poster: 'work-vid-25.jpg' },
-            { id: 26, categories: ['video', 'realestate'], title: 'Coastal Units', subtitle: 'Sakan Project Reel', en_subtitle: 'Sakan Project Reel', ar_subtitle: 'ريل مشروع ساحلي', video: 'https://drive.google.com/uc?id=1lWksQejxmgyTIjvSg2MnnZVkj0O8UqVq', link: 'https://drive.google.com/file/d/1lWksQejxmgyTIjvSg2MnnZVkj0O8UqVq/view', poster: 'work-vid-26.jpg' },
-            { id: 27, categories: ['video', 'realestate'], title: 'Hotel Units', subtitle: 'Mixed-Use Project Reel', en_subtitle: 'Mixed-Use Project Reel', ar_subtitle: 'ريل مشروع فندقي', video: 'https://drive.google.com/uc?id=1XULybllhm0kEQMUvGHkgsQ3xj_R19wkO', link: 'https://drive.google.com/file/d/1XULybllhm0kEQMUvGHkgsQ3xj_R19wkO/view', poster: 'work-vid-27.jpg' },
-            { id: 28, categories: ['video', 'realestate'], title: 'Hurghada Avenue', subtitle: 'Construction Progress', en_subtitle: 'Construction Progress', ar_subtitle: 'تقدّم أعمال الإنشاء', video: 'https://drive.google.com/uc?id=1wo-GBujh_dss5nTooA1CJQmnqsObMJ8Q', link: 'https://drive.google.com/file/d/1wo-GBujh_dss5nTooA1CJQmnqsObMJ8Q/view', poster: 'work-vid-28.jpg' },
-            { id: 29, categories: ['video'], title: 'Fruit Market', subtitle: 'AI Retail Film', en_subtitle: 'AI Retail Film', ar_subtitle: 'فيلم تجزئة بالذكاء الاصطناعي', video: 'https://drive.google.com/uc?id=1UxG3vpJILGvVfSLDRcmgqL14liVM8l3l', link: 'https://drive.google.com/file/d/1UxG3vpJILGvVfSLDRcmgqL14liVM8l3l/view', poster: 'work-vid-29.jpg' },
-            { id: 30, categories: ['video', 'realestate'], title: 'Payment Plan', subtitle: 'Motion Graphics', en_subtitle: 'Motion Graphics', ar_subtitle: 'موشن جرافيك لخطة السداد', video: 'https://drive.google.com/uc?id=1xiuxtSSYzXlnG1uzfQU5OaiWBRAA9ZDj', link: 'https://drive.google.com/file/d/1xiuxtSSYzXlnG1uzfQU5OaiWBRAA9ZDj/view', poster: 'work-vid-30.jpg' }
+            { id: 16, category: 'identity', title: 'Saudi Prince', subtitle: 'Brand Identity', en_subtitle: 'Brand Identity', ar_subtitle: 'هوية بصرية', image: 'saudi_prince_249012631.jpg', link: 'https://www.behance.net/gallery/249012631/-%28-%29' }
         ];
 
         const experienceData = [
@@ -537,10 +538,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;color:var(--mut
         ];
 
         const partnersData = [
-            '4frontrealty.png', 'p1.png', 'p2.png', 'p3.png', 'p4.png', 'p5.png', 'p6.png',
-            'p7.png', 'p8.png', 'p9.png', 'p10.png', 'p11.png', 'p12.png',
-            'p13.png', 'p14.png', 'p15.png', 'p16.png', 'p17.png', 'p18.png',
-            'p19.png', 'p20.png', 'p21.png', 'p22.png', 'p23.png', 'logo.png'
+            '4frontrealty.png', 'p24.png', 'p25.png', 'p27.png', 'p7.png', 'p1.png', 'p26.png', 'p29.png', 'p28.png', 'p30.png', 'p31.png', 'logo.png',
+            'p2.png', 'p3.png', 'p4.png', 'p5.png', 'p6.png', 'p8.png', 'p9.png', 'p10.png', 'p11.png', 'p12.png', 'p13.png', 'p14.png', 'p15.png', 'p16.png', 'p17.png', 'p18.png', 'p19.png', 'p20.png', 'p21.png', 'p22.png', 'p23.png'
         ];
 
 
@@ -555,9 +554,9 @@ const servicesData = [
 ];
 const catLabels = { all:['All','الكل'], realestate:['Real estate','عقارات'], identity:['Identity','هويات'], social:['Social','سوشيال'], video:['Video','فيديو'], camera:['On camera','قدّام الكاميرا'], print:['Print','مطبوعات'] };
 const solidLogos = ['p20.png','p21.png','p22.png','p23.png'];
-const clientNames = ['Binghatti','Aldar','Nakheel','Samana','Al-Noor','MTS','Nubaro','Digital Lab','Sakan','4Front Realty','Hamza Store','Velora','Be Pro','Makka Center'];
+const clientNames = ['Binghatti','Aldar','Nakheel','Samana','Al-Noor','MTS','Nubaro','Digital Lab','Sakan','4Front Realty','Al Amir Al Saudi','Media Power','Al Rahma Academy','Hamza Store','Velora','Be Pro','Makka Center'];
 
-let lang = 'en', filter = 'all', view = 'list', showAll = false;
+let lang = 'en', filter = 'all', view = 'grid', showAll = false;
 const L = (en, ar) => lang === 'ar' ? ar : en;
 const cats = it => it.categories || [it.category];
 const thumb = it => it.image || it.poster || '';
